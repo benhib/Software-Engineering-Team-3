@@ -39,7 +39,7 @@
 
 % --- Metadata ---
 \newcommand{\projecttitle}{FYNDR AI}
-\newcommand{\docversion}{Version 1.2}
+\newcommand{\docversion}{Final Version}
 \newcommand{\docauthor}{Nicken Labs \\[0.5em] Nikolai Schlosser, Julien Armbruster\\ Ben Hibinger, Niklas Reutter}
 \newcommand{\docorg}{DHBW Ravensburg -- Campus Friedrichshafen}
 \newcommand{\docdate}{\today}
@@ -131,6 +131,8 @@
     Nikolai & 2026-12-01 & Revised after meeting 3 with InterNex and their answers to the open questions (\nolinkurl{meeting_3_notes.md}, \nolinkurl{open_questions_V1_ans.pdf}): login, data retention, escalation with consent, notifications, supported languages, topic areas, conflicting information, hosting, model, security and priorities of the minimal version. & 1.1 \\
     \hline
     Nikolai & 2026-12-01 & Removed the assumptions and the TBD list, because InterNex clarified all points. Added the processing of user data (NFR-SEC-006), the AI and data protection disclaimer (EXT-UI-011) and the settings menu (EXT-UI-010, FR-LANG-002). Removed the default language and the source tags. & 1.2 \\
+    \hline
+    Ben, Nikolai & 2026-12-01 & Fixed a few LaTeX problems and reworked some requirement texts & Final Version \\
     \hline
 
 \end{tabularx}
@@ -1150,7 +1152,7 @@ A new student shall be able to ask a question and understand the answer without 
 }
 
 \req{NFR-QA-002}{Supported Languages}{High}{
-The system shall support the 20 languages of Table~\ref{tab:languages} for the user interface and for the answers (\reqref{EXT-UI-003}). The list contains the 20 most spoken languages by total number of speakers according to the Wikipedia article ``List of languages by total number of speakers'' (table based on Ethnologue 2026, accessed 1 December 2026, see References). Egyptian Arabic (rank 15 in the article) is counted as Arabic, because written answers use Modern Standard Arabic. As a result, Hausa and Turkish, which share the next rank with 94 million speakers each, are both included. German and English are part of the list.
+The system shall support the 20 languages of Table~\ref{tab:languages} for the user interface and for the answers (\reqref{EXT-UI-003}).
 }
 
 \begin{table}[H]
@@ -1201,10 +1203,6 @@ Only authorized university staff shall be allowed to view and answer escalated q
 The chatbot shall never use websites that are not on the approved allowlist (\reqref{EXT-COM-003}).
 }
 
-% ------------------------------------------------------------------------------
-\section{Other Requirements}
-% ------------------------------------------------------------------------------
-There are no remaining requirements not fitting into the defined categories.
 
 % ------------------------------------------------------------------------------
 % Appendix

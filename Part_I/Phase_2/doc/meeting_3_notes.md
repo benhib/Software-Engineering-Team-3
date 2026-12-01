@@ -121,3 +121,10 @@ Fix "user's" in Section 4.5.2 and "user" in FR-HIST-002.
 
 ### Complexity
 Team 2 finds the product too complex. We keep the requirements but mark a minimal version through the priorities. (TBD-01)
+
+
+
+# Rest of the meeting
+Julien and Niklas stayed with the other team to answer their questions.
+Nikolai and Ben worked with team 2 to resolve the questions and rework the requirements.
+Due to the time limit we decided to only write which requirements need to be adapted and let an AI adapt the requirements. After that we re-revwied the entire document and presented it to team 2.
