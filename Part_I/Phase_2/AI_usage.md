@@ -12,8 +12,9 @@
 ### Claude Code
 | General Usage  | Artifact | Purpose of use | Review |
 | :------------- | -------- | -------------- | ------ |
-| Generate a first draft of SRS Section 4 (System Features) with requirements, stimulus/response sequences and priorities, based on InterNex's inception document, our interview notes, the lecture rules for good requirements and the current Sections 3 and 5 | `requirements_engineering.tex`, Section 4 | Generating a baseline draft, improving wording | Julien reviewed every requirement, decided on open points (e.g. login) and on which requirements to keep. Afterwards the team reworked Section 4 together (e.g. optional login, simplified escalation) |
-| Collect open questions that came up while writing Section 4 and update them after the SRS was revised | `open_questions.md` | Finding gaps and inconsistencies | Julien reviewed the questions and added them to the file himself |
+| Generate a first draft of SRS Section 4 (System Features) with requirements, stimulus/response sequences and priorities, based on InterNex's inception document, our interview notes, the lecture rules for good requirements and the current Sections 3 and 5 | `requirements_engineering.tex`, Section 4 | Generating a baseline draft, improving wording | Every requirement was reviewed manually, open points (e.g. login) were decided and only selected requirements were kept. Afterwards the team reworked Section 4 together (e.g. optional login, simplified escalation) |
+| Collect open questions that came up while writing Section 4 and update them after the SRS was revised | `open_questions.md` | Finding gaps and inconsistencies | Questions were reviewed and added to the file manually |
+| Additional review of Team 4's SRS v0.3 for our DHBWay project: compare it with our inception document and list deviations, gaps and formal errors | `DHBWay_SRS_Team4/DHBWay_SRS_v0.3.pdf` | Reviewing, finding gaps and inconsistencies | The findings were discussed in the team, which decided together which points to raise with Team 4 |
 
 ## Nikolai
 ### Claude (via Hermes agent)
