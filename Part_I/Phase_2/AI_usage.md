@@ -11,6 +11,7 @@
 ## Julien
 ### Claude Code
 | General Usage  | Artifact | Purpose of use | Review |
+| :------------- | -------- | -------------- | ------ |
 | Generate a first draft of SRS Section 4 (System Features) with requirements, stimulus/response sequences and priorities, based on InterNex's inception document, our interview notes, the lecture rules for good requirements and the current Sections 3 and 5 | `requirements_engineering.tex`, Section 4 | Generating a baseline draft, improving wording | Julien reviewed every requirement, decided on open points (e.g. login) and on which requirements to keep. Afterwards the team reworked Section 4 together (e.g. optional login, simplified escalation) |
 | Collect open questions that came up while writing Section 4 and update them after the SRS was revised | `open_questions.md` | Finding gaps and inconsistencies | Julien reviewed the questions and added them to the file himself |
 
@@ -32,4 +33,5 @@
 ### Claude Code
 | General Usage | Artifact | Purpose of use | Review |
 | :--------------|----------|----------------|--------|
-
+| Explain InterNex's inception document and find unclear points | – | Understanding the project, finding open questions | Niklas read the original document and used the points as input for the interview questions |
+| Generate a first draft of SRS Section 5 (Nonfunctional Requirements), based on InterNex's inception document and Section 3 | `requirements_engineering.tex`, Section 5 | Generating a baseline draft | Niklas checked that the requirements fit Section 3. The numbers (e.g. response time, storage time) were only proposals and were checked with the team and InterNex |
