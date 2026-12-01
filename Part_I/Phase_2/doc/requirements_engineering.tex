@@ -34,13 +34,13 @@
     linkcolor=black,
     urlcolor=linkblue,
     pdftitle={Software Requirements Specification},
-    pdfauthor={Team Name}
+    pdfauthor={Nicken Labs}
 }
 
 % --- Metadata ---
 \newcommand{\projecttitle}{FYNDR AI}
-\newcommand{\docversion}{Version 1.0 draft}
-\newcommand{\docauthor}{Nicken Labs \\ \vspace{0.5em} \\ Nikolai Schlosser, Julien Armbruster\\ Ben Hibinger, Niklas Reutter}
+\newcommand{\docversion}{Version 1.1}
+\newcommand{\docauthor}{Nicken Labs \\[0.5em] Nikolai Schlosser, Julien Armbruster\\ Ben Hibinger, Niklas Reutter}
 \newcommand{\docorg}{DHBW Ravensburg -- Campus Friedrichshafen}
 \newcommand{\docdate}{\today}
 
@@ -128,6 +128,8 @@
     \hline
     Nikolai, Julien, Ben, Niklas & 2026-11-27 & Finished first version of the SRS document & 1.0 \\
     \hline
+    Nikolai & 2026-12-01 & Revised after meeting 3 with InterNex and their answers to the open questions (\nolinkurl{meeting_3_notes.md}, \nolinkurl{open_questions_V1_ans.pdf}): login, data retention, escalation with consent, notifications, supported languages, topic areas, conflicting information, hosting, model, security and priorities of the minimal version. TBD-01 to TBD-09 closed. & 1.1 \\
+    \hline
 
 \end{tabularx}
 
@@ -144,9 +146,9 @@
 % ------------------------------------------------------------------------------
 
 \subsection{Purpose}
-This Software Requirements Specification (SRS) describes the software requirements for \textbf{FYNDR AI}, release 1.0. FYNDR AI is a multilingual chatbot for the university website. It answers students' questions about university administration, student services and everyday student life.
+This Software Requirements Specification (SRS) describes the software requirements for \textbf{FYNDR AI}, release 1.0. FYNDR AI is a multilingual chatbot for the website of DHBW Ravensburg. It answers students' questions about university administration, student services and student life. The inception document also uses the working title CampusConnect AI (caption of its Figure 1). InterNex confirmed FYNDR AI as the product name.
 
-Nicken Labs (Team 3) wrote this SRS as the Requirements Engineering team for InterNex (Team 2). InterNex proposed the idea and acts as customer and domain expert. This includes the chat interface for students, the knowledge base, its administration and the escalation of questions to university staff. After validation by InterNex, this document is the baseline for architecture, design, implementation and testing.
+Nicken Labs (Team 3) wrote this SRS as the Requirements Engineering team for InterNex (Team 2). InterNex proposed the idea and acts as customer and domain expert. The SRS covers the chat interface for students, the knowledge base, its administration and the escalation of questions to university staff. After validation by InterNex, this document is the baseline for architecture, design, implementation and testing.
 
 \subsection{Document Conventions}
 This SRS follows the IEEE SRS template by Karl E. Wiegers, which is based on IEEE Std 830-1998. Each requirement is shown in a grey box with a unique ID, a short title and a priority. Requirement IDs in the text are links to the corresponding box. IDs are built as follows.
@@ -161,7 +163,7 @@ This SRS follows the IEEE SRS template by Karl E. Wiegers, which is based on IEE
     \hline
     NFR-\textit{CAT}-\textit{nnn} & Nonfunctional requirement (Section 5). \textit{CAT} is PERF (performance), SAFE (safety), SEC (security), QA (software quality attribute) or BR (business rule). \\
     \hline
-    C-\textit{nn} & Design and implementation constraint (Section 2.5). \\
+    CON-\textit{nnn} & Design and implementation constraint (Section 2.5). \\
     \hline
     A-\textit{nn} & Assumption or dependency (Section 2.7). \\
     \hline
@@ -169,11 +171,11 @@ This SRS follows the IEEE SRS template by Karl E. Wiegers, which is based on IEE
     \hline
 \end{tabularx}
 
-Priorities have three levels. \textbf{High} requirements must be part of release 1.0, otherwise the release cannot be accepted. \textbf{Medium} requirements should be part of release 1.0 and are only postponed if the Part II schedule does not allow them. \textbf{Low} requirements are desirable and can follow in a later release. In requirement texts, \emph{shall} marks a binding requirement.
+Priorities have three levels. \textbf{High} requirements must be part of release 1.0, otherwise the release cannot be accepted. \textbf{Medium} requirements should be part of release 1.0 and are only postponed if the Part II schedule does not allow them. \textbf{Low} requirements are desirable and can follow in a later release. The High requirements together form the minimal version of \textbf{FYNDR AI} (Section 1.4). In requirement texts, \emph{shall} marks a binding requirement.
 
 \subsection{Intended Audience and Reading Suggestions}
 \begin{itemize}
-    \item \textbf{InterNex as customer} checks that their idea is represented correctly. Sections 1 and 2 give the overall picture, Sections 3 to 5 contain the requirements to validate and Appendix C lists the points that are still open.
+    \item \textbf{InterNex as customer} checks that their idea is represented correctly. Sections 1 and 2 give the overall picture, Sections 3 to 5 contain the requirements to validate and Appendix C lists the open points of version 1.0 and how they were closed.
     \item \textbf{InterNex as developers} use the SRS in Part II as the baseline for architecture, design and implementation. Sections 2.5 and 2.7 name the constraints and assumptions that limit their design decisions.
     \item \textbf{Testers} derive test cases from Sections 3 to 5. Each test case refers to the ID of the requirement it checks.
 \end{itemize}
@@ -181,7 +183,7 @@ Priorities have three levels. \textbf{High} requirements must be part of release
 \subsection{Product Scope}
 Information about university administration, student services and campus life is spread across handbooks, PDF documents and webpages. Students often do not know which source is current or which office is responsible. International and exchange students, who are new to German procedures and university terms, are affected most. At the same time, university staff answer the same questions again and again.
 
-\textbf{FYNDR AI} lets students ask these questions in their own words and in a supported language. It answers from a controlled knowledge base of university documents and selected official websites and shows the sources it used. If it cannot answer a question reliably, the student can hand the question over to university staff.
+\textbf{FYNDR AI} lets students ask these questions in their own words and in a supported language. It answers from a controlled knowledge base of university documents and selected official websites and shows the sources it used. If it cannot answer a question, or if the student wants a personal answer, the student can log in and hand the question over to university staff.
 
 \textbf{FYNDR AI} has four goals.
 \begin{itemize}
@@ -197,21 +199,31 @@ The following is \textbf{not} part of \textbf{FYNDR AI}.
     \item Binding legal, medical or official decisions (\reqref{NFR-SAFE-001}).
     \item Searching the unrestricted internet (\reqref{NFR-BR-003}).
     \item Changing data in other university systems, e.g.\ registering for exams or changing timetables. \textbf{FYNDR AI} only provides information and points to the responsible office.
+    \item General questions about life in Germany that are not related to studying at DHBW Ravensburg (\reqref{FR-ANS-010}).
+    \item DHBW locations other than DHBW Ravensburg.
 \end{itemize}
 
-This document is based of the initial idea for \textbf{FYNDR AI}. It contains an overview of the system as a concept. Requirements concerning concrete implementation and low-level system detailes are not included here. The listed requirements remain on a high abstraction level.
+Release 1.0 covers DHBW Ravensburg only. The DHBW locations publish different information, so each further location would get its own instance of \textbf{FYNDR AI} with its own knowledge base in a later release. InterNex agreed to this in meeting 3.
+
+\textbf{Minimal version.} InterNex considers the specified product more complex than intended (meeting 3). The requirements stay complete, but their priorities mark a minimal version that consists of all High requirements. In the minimal version, users open the chatbot without a login, ask questions in one of the supported languages and receive answers from the approved sources with references (Sections~\ref{sec:feat-chat} to~\ref{sec:feat-lang}). The login for users, the conversation history, the escalation to university staff with consent form, the staff interface and the administration interface for knowledge sources have priority Medium (Sections~\ref{sec:feat-auth}, \ref{sec:feat-hist} and \ref{sec:feat-esc} to~\ref{sec:feat-kb}). These Medium features depend on each other. History and escalation need the user login, and the staff and administration interfaces need the university identity provider. Answers need approved sources, so in the minimal version the developers load the sources selected by the knowledge administrators during installation (\reqref{FR-KB-008}). Requirements that restrict access or protect personal data keep priority High even if they concern a Medium feature (\reqref{FR-AUTH-005}, \reqref{FR-HIST-001}, \reqref{FR-ESC-008}, \reqref{NFR-SEC-002}, \reqref{NFR-SEC-004}, \reqref{NFR-BR-001}, \reqref{NFR-BR-002}). They are binding as soon as the feature is built.
+
+This document is based on the initial idea for \textbf{FYNDR AI}. It contains an overview of the system as a concept. Requirements concerning concrete implementation and low-level system details are not included here. The listed requirements remain on a high abstraction level.
 
 \subsection{References}
 \begin{enumerate}
     \item InterNex (Team 2): \textit{FYNDR AI}, Inception Document, DHBW Ravensburg, November 2026.
     \item Nicken Labs (Team 3): \textit{Initial Interview} with InterNex, 24 November 2026, \nolinkurl{Part_I/Phase_2/doc/initial_interview.md}.
     \item Nicken Labs (Team 3): \textit{Open Questions} for InterNex, \nolinkurl{Part_I/Phase_2/doc/open_questions.md}.
+    \item InterNex (Team 2): \textit{Answers to the open questions}, \nolinkurl{Part_I/Phase_2/doc/open_questions_V1_ans.pdf}.
+    \item Nicken Labs (Team 3): \textit{Meeting 3} with InterNex, 1 December 2026, \nolinkurl{Part_I/Phase_2/doc/meeting_3_notes.md}.
     \item C. Braunagel: \textit{Software Engineering}, lecture slides, Q4 2026.
     \item K. E. Wiegers: \textit{Software Requirements Specification Template}, 1999.
     \item IEEE Std 830-1998: \textit{IEEE Recommended Practice for Software Requirements Specifications}.
     \item Regulation (EU) 2016/679, General Data Protection Regulation (GDPR).
     \item Regulation (EU) 2024/1689, Artificial Intelligence Act, Article 50.
     \item Directive (EU) 2016/2102 on the accessibility of the websites and mobile applications of public sector bodies, implemented in Baden-Württemberg by \S~10 L-BGG.
+    \item Wikipedia: \textit{List of languages by total number of speakers}, table based on Ethnologue (2026), revision 1388352436, accessed 1 December 2026,\newline \url{https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers}.
+    \item Anthropic: \textit{Models overview}, \url{https://platform.claude.com/docs/en/models/overview}, accessed 1 December 2026.
 \end{enumerate}
 
 % ------------------------------------------------------------------------------
@@ -221,13 +233,13 @@ This document is based of the initial idea for \textbf{FYNDR AI}. It contains an
 \subsection{Product Perspective}
 \textbf{FYNDR AI} is a new, self-contained system. It does not replace or extend an existing product. InterNex proposed it in the Software Engineering project at DHBW Ravensburg and will develop it in Part II.
 
-Students use \textbf{FYNDR AI} through a chat widget on the university website (\reqref{EXT-UI-001}). University staff and knowledge administrators use separate web interfaces (\reqref{EXT-UI-007}, \reqref{EXT-UI-008}). Figure~\ref{fig:context} shows the system boundary and the actors and external systems that \textbf{FYNDR AI} exchanges data with.
+Students use \textbf{FYNDR AI} through a chat widget on the website of DHBW Ravensburg (\reqref{EXT-UI-001}). University staff and knowledge administrators use separate web interfaces (\reqref{EXT-UI-007}, \reqref{EXT-UI-008}). Figure~\ref{fig:context} shows the system boundary and the actors and external systems that \textbf{FYNDR AI} exchanges data with.
 
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}[
         font=\small,
-        sys/.style={draw, very thick, rounded corners=3pt, fill=reqgray, minimum width=3.2cm, minimum height=6.6cm, align=center},
+        sys/.style={draw, very thick, rounded corners=3pt, fill=reqgray, minimum width=3.2cm, minimum height=7.6cm, align=center},
         act/.style={draw, minimum width=3.0cm, minimum height=1cm, align=center},
         ext/.style={draw, dashed, minimum width=3.5cm, minimum height=1cm, align=center},
         flow/.style={-{Stealth[length=2mm]}},
@@ -240,10 +252,11 @@ Students use \textbf{FYNDR AI} through a chat widget on the university website (
         \node[act] (sf) at (-6.3, 0) {University Staff};
         \node[act] (ad) at (-6.3,-2.2) {Knowledge\\Administrator};
 
-        \node[ext] (web) at (5.6, 2.7) {University Website};
-        \node[ext] (out) at (5.6, 0.9) {Approved External\\Websites};
-        \node[ext] (llm) at (5.6,-0.9) {Language Model\\Service};
-        \node[ext] (idp) at (5.6,-2.7) {Identity\\Provider};
+        \node[ext] (web) at (5.6, 3.2) {DHBW Ravensburg\\Website};
+        \node[ext] (out) at (5.6, 1.6) {Approved External\\Websites};
+        \node[ext] (llm) at (5.6, 0) {Language Model\\Service};
+        \node[ext] (idp) at (5.6,-1.6) {Identity\\Providers};
+        \node[ext] (mail) at (5.6,-3.2) {E-Mail\\Service};
 
         \draw[flow] ([yshift=5pt]st.east) -- ([yshift=5pt]st.east -| fy.west) node[lbl, midway, above] {questions, feedback};
         \draw[flow] ([yshift=-5pt]st.east -| fy.west) -- ([yshift=-5pt]st.east) node[lbl, midway, below] {answers, sources};
@@ -255,6 +268,7 @@ Students use \textbf{FYNDR AI} through a chat widget on the university website (
         \draw[flow] (out.west) -- (out.west -| fy.east) node[lbl, midway, above] {public pages};
         \draw[both] (llm.west) -- (llm.west -| fy.east) node[lbl, midway, above] {context / text};
         \draw[both] (idp.west) -- (idp.west -| fy.east) node[lbl, midway, above] {login};
+        \draw[flow] (mail.west -| fy.east) -- (mail.west) node[lbl, midway, above] {e-mails};
     \end{tikzpicture}
     \caption{Context diagram of \textbf{FYNDR AI}. Solid boxes are human actors, dashed boxes are external systems.}
     \label{fig:context}
@@ -262,17 +276,39 @@ Students use \textbf{FYNDR AI} through a chat widget on the university website (
 
 The university documents and the knowledge base are part of \textbf{FYNDR AI}. The university provides the documents, \textbf{FYNDR AI} stores and indexes them (\reqref{EXT-SW-003}). The external systems are
 \begin{itemize}
-    \item the \textbf{university website}, which hosts the chat widget (\reqref{EXT-SW-001}),
+    \item the \textbf{website of DHBW Ravensburg}, which hosts the chat widget (\reqref{EXT-SW-001}),
     \item the \textbf{approved external websites}, which a knowledge administrator puts on the allowlist (\reqref{EXT-SW-002}, \reqref{EXT-COM-003}),
     \item the \textbf{language model service}, which generates the answer text (\reqref{EXT-SW-004}, A-01),
-    \item the \textbf{identity provider}, which authenticates staff, knowledge administrators and users to access previous chats(\reqref{EXT-SW-006}, A-04).
+    \item the \textbf{identity providers}, i.e.\ the university identity provider for staff and knowledge administrators (\reqref{EXT-SW-006}, A-04) and Google as an optional login for users (\reqref{EXT-SW-007}),
+    \item the \textbf{e-mail service}, which delivers login PINs and notifications (\reqref{EXT-COM-007}, A-12).
 \end{itemize}
 
 \subsection{Product Functions}
-The main functions follow the use cases of the inception document. Sections 3 to 5 specify them in detail.\\
-\textbf{FYNDR AI} is supposed to be an interactive chatbot, where users can ask questions in their respective langugage. The bot should only answer to university related questions and give direct answers to these. The user should be able to click links and get redirected to the source of information. If the bot is unable to answer a question with the current knowledge, the user should have the option to directly ask university staff.
+The main functions follow the use cases of the inception document. Sections 3 to 5 specify them in detail.
+
+\textbf{FYNDR AI} is an interactive chatbot. Users ask questions in their own words and in one of the supported languages (\reqref{NFR-QA-002}). The chatbot answers questions about DHBW Ravensburg from the following topic areas, as far as an approved source covers the question (A-06).
+\begin{itemize}
+    \item \textbf{University administration}, e.g.\ registration, exams, timetables and deadlines.
+    \item \textbf{Student services}, e.g.\ the responsible offices and contact persons and the campus services.
+    \item \textbf{Student life}, e.g.\ health insurance, visa and residence permit, housing and financing of studies.
+\end{itemize}
+General questions about life in Germany that are not related to studying at DHBW Ravensburg are not covered. For such questions, the chatbot tells the user that it is not designed to answer them (\reqref{FR-ANS-010}).
+
+The main functions are
+\begin{itemize}
+    \item opening the chatbot on the website of DHBW Ravensburg and using it without a login (Section~\ref{sec:feat-chat}),
+    \item asking questions and receiving answers from approved sources with clickable references (Section~\ref{sec:feat-ans}),
+    \item selecting the language of the interface and of the answers (Section~\ref{sec:feat-lang}),
+    \item rating answers as good or bad (Section~\ref{sec:feat-fb}),
+    \item viewing earlier conversations after a login (Section~\ref{sec:feat-hist}),
+    \item forwarding a question to university staff after a login and a consent form (Section~\ref{sec:feat-esc}),
+    \item answering escalated questions by university staff (Section~\ref{sec:feat-staff}),
+    \item managing the approved sources by knowledge administrators (Section~\ref{sec:feat-kb}).
+\end{itemize}
 
 \subsection{User Classes and Characteristics}
+
+\textbf{FYNDR AI} serves members of DHBW Ravensburg and people interested in studying there. Other DHBW locations are not covered (Section 1.4). Students and external users can use the chatbot without a login. They only need a login with a one-time PIN sent by e-mail or with a Google account to keep their conversation history and to forward questions to university staff (Section~\ref{sec:feat-auth}).
 
 \textbf{External users} look for DHBW specific information and use the system to get to their wanted information faster or to get to the responsible office immediately.
 
@@ -280,18 +316,18 @@ The main functions follow the use cases of the inception document. Sections 3 to
 
 \textbf{International and exchange students} are new to Germany and to the university. Many of them do not speak German well and do not know local procedures and terms. They use \textbf{FYNDR AI} most in their first weeks and depend on answers in a language other than German and on clear references to the responsible office.
 
-\textbf{University staff} work in offices such as the International Office or the student administration. They answer escalated questions in a separate interface (\reqref{EXT-UI-007}). They are experts in their field but not in IT and need a login (\reqref{NFR-SEC-002}).
+\textbf{University staff} work in offices such as the International Office or the student administration. They answer escalated questions in one shared overview in a separate interface (\reqref{EXT-UI-007}) and receive an e-mail for each new escalated question (\reqref{FR-STAFF-009}). They are experts in their field but not in IT and log in with the university identity provider (\reqref{NFR-SEC-002}).
 
 \textbf{Knowledge administrators} are authorized employees who maintain the approved documents and the allowlist of external websites (\reqref{EXT-UI-008}). They use the system occasionally, e.g.\ at the start of a semester or after a rule has changed. They need basic IT skills but no programming knowledge (\reqref{NFR-QA-004}).
 
-Which offices take the roles of university staff and knowledge administrators is open (TBD-05).
+Only specific staff members chosen by the university get the roles University Staff and Knowledge Administrator (\reqref{FR-AUTH-004}, meeting 3). The university decides which offices they belong to, e.g.\ the International Office, when it assigns the roles. This choice does not change the requirements.
 
 \subsection{Operating Environment}
 \textbf{Client.} All users access \textbf{FYNDR AI} with a web browser, no installation is needed. Supported are the two latest major versions of Chrome, Firefox, Safari and Edge on Windows, macOS, Linux, Android and iOS, on desktop computers, laptops, tablets and smartphones (\reqref{EXT-HW-001}, \reqref{EXT-UI-002}).
 
-\textbf{Server.} The backend, the knowledge base and the stored conversations and escalations run on a server that is reachable from the internet. Whether this is a cloud service or university hardware is open (TBD-04). The backend needs access to the language model service, to the approved external websites but no other websites (\reqref{EXT-COM-003}) and the file based knowledge system (\reqref{EXT-SW-003}).
+\textbf{Server.} The backend, the knowledge base and the stored conversations and escalations run on cloud infrastructure of an external hosting provider, not on local DHBW hardware (\reqref{EXT-HW-002}). The DHBW covers the hosting and running costs, subject to approval by the university (\reqref{CON-004}). The backend needs access to the language model service, to the approved external websites but no other websites (\reqref{EXT-COM-003}), to the file based knowledge system (\reqref{EXT-SW-003}) and to an e-mail service (\reqref{EXT-COM-007}).
 
-\textbf{Host website.} The chat widget runs inside the university website and has to work alongside the existing scripts and styles of that website (\reqref{EXT-SW-001}).
+\textbf{Host website.} The chat widget runs inside the website of DHBW Ravensburg and has to work alongside the existing scripts and styles of that website (\reqref{EXT-SW-001}). Moodle is not a host of the chat widget.
 
 \subsection{Design and Implementation Constraints}
 The following constraints limit the design and implementation options of InterNex. They are binding for release 1.0.
@@ -309,35 +345,41 @@ The system shall only use approved documents and allowlisted websites as sources
 }
 
 \req{CON-004}{Running Costs}{Medium}{
-A hosted language model service charges per request. The choice of language model and hosting shall keep the running costs within a budget agreed with InterNex. An open-source model on own hardware avoids these costs but needs a suitable server (TBD-04).
+The DHBW covers the costs of the cloud hosting and of the language model service, subject to approval by the university (meeting 3). The language model service charges per request. The choice of language model and hosting shall keep the running costs within the budget that the university approves.
 }
 
 \req{CON-005}{Documentation Language}{High}{
 All project documents, including this SRS, shall be written in English so that international people can work with it.
 }
 
+\req{CON-006}{Approval by University IT}{High}{
+The hosting, the security measures (\reqref{NFR-SEC-001}, \reqref{NFR-SEC-002}, \reqref{NFR-SEC-004}, \reqref{NFR-SEC-005}) and the use of the language model service shall be approved by the IT department of DHBW Ravensburg before \textbf{FYNDR AI} goes live.
+}
+
 
 
 \subsection{User Documentation}
 \begin{itemize}
-    \item \textbf{Help text in the chat widget}, shown when a student opens the chat. In the selected language, it explains what \textbf{FYNDR AI} can and cannot answer, that answers come from an AI system (C-03), how conversation data is handled (C-02) and how to request human assistance.
+    \item \textbf{Help text in the chat widget}, shown when a student opens the chat. In the selected language, it explains what \textbf{FYNDR AI} can and cannot answer, that answers come from an AI system (\reqref{CON-002}), how conversation data is handled (\reqref{CON-001}), that a login is only needed for the history and for human assistance, and how to request human assistance.
     \item \textbf{Guide for university staff and knowledge administrators}, a short online manual. It explains how to answer escalated questions and how to add, update and remove documents and allowlisted websites.
 \end{itemize}
 
 \subsection{Assumptions and Dependencies}
-Some parts of \textbf{FYNDR AI} need specialist knowledge in artificial intelligence and IT security. This SRS specifies these parts on a higher level of abstraction and assumes that existing open-source libraries or services provide them. InterNex has to confirm each assumption. If an assumption turns out to be wrong, the requirements that refer to it have to be reviewed.
+Some parts of \textbf{FYNDR AI} need specialist knowledge in artificial intelligence and IT security. This SRS specifies these parts on a higher level of abstraction and assumes that existing open-source libraries or services provide them. InterNex has to confirm each assumption. Assumptions that InterNex confirmed or changed in meeting 3 are marked. If an assumption turns out to be wrong, the requirements that refer to it have to be reviewed.
 
 \begin{description}
-    \item[A-01 Language model.] An existing large language model generates the answer text. It is either a hosted service accessed via an API or an open-source model on own hardware (\reqref{EXT-SW-004}). FYNDR AI does not train or fine-tune its own model. The choice of model is open (TBD-04).
-    \item[A-02 Retrieval.] An existing open-source library (e.g.\ LlamaIndex or Haystack) indexes the approved documents and webpages and finds the passages that match a question (\reqref{EXT-SW-002}, \reqref{EXT-SW-003}). This SRS only specifies the visible behavior, i.e.\ answers are based on approved sources and show them.
-    \item[A-03 Multilingual answers.] The language model answers in the selected language. \textbf{FYNDR AI} has no separate translation component. The developers translate the interface texts once.
-    \item[A-04 Staff login.] The university identity provider is available for the staff and administration interfaces (\reqref{EXT-SW-006}). \textbf{FYNDR AI} does not implement its own password handling.
-    \item[A-05 Encryption.] Standard TLS on the web server or hosting platform provides the transport encryption (\reqref{EXT-COM-001}, \reqref{NFR-SEC-001}). \textbf{FYNDR AI} does not implement its own cryptography.
-    \item[A-06 University content.] The university provides the documents for the knowledge base, and the knowledge administrators keep them up to date. Answers can only be as correct as these documents.
-    \item[A-07 Anonymous use.] Users use \textbf{FYNDR AI} without logging in. The conversation history and chats need to be accessed with a login from an identity provider. The history is deleted after a certain time (\reqref{EXT-UI-009}, TBD-02).
-    \item[A-08 Itegration.] Integration into the official university website is not part of the project.
+    \item[A-01 Language model.] An existing large language model, accessed as a hosted service via an API, generates the answer text (\reqref{EXT-SW-004}). FYNDR AI does not train or fine-tune its own model. InterNex first proposed GPT-4o. In meeting 3, the RE team recommended a current Claude Haiku model by Anthropic instead, because it is a newer model with lower costs per request, and InterNex agreed. At the time of writing, this is Claude Haiku 5.5 (API ID \texttt{claude-haiku-5-5}, see References). The developers make the final choice of model during implementation, within the budget of \reqref{CON-004}. \textit{Changed in meeting 3.}
+    \item[A-02 Retrieval.] An existing open-source library (e.g.\ LlamaIndex or Haystack) indexes the approved documents and webpages and finds the passages that match a question (\reqref{EXT-SW-002}, \reqref{EXT-SW-003}). InterNex confirmed this retrieval-augmented generation (RAG) approach in their answers to the open questions. This SRS only specifies the visible behavior, i.e.\ answers are based on approved sources and show them.
+    \item[A-03 Multilingual answers.] The language model answers in the selected language and translates escalated questions and staff replies (\reqref{FR-STAFF-003}, \reqref{FR-STAFF-008}). \textbf{FYNDR AI} has no separate translation component. The developers translate the interface texts into the supported languages (\reqref{NFR-QA-002}) once.
+    \item[A-04 Login.] The university identity provider is available for the staff and administration interfaces (\reqref{EXT-SW-006}). Other users log in with a one-time PIN sent by e-mail or with an existing Google account (\reqref{EXT-SW-007}). \textbf{FYNDR AI} does not implement its own password handling. \textit{Changed in meeting 3.}
+    \item[A-05 Encryption.] Standard TLS 1.3 on the web server or hosting platform provides the transport encryption (\reqref{EXT-COM-001}, \reqref{NFR-SEC-001}). The database or the hosting platform provides the encryption of stored data (\reqref{NFR-SEC-004}). \textbf{FYNDR AI} does not implement its own cryptography.
+    \item[A-06 University content.] The university provides the documents for the knowledge base, and the knowledge administrators keep them up to date. Besides university websites, the allowlist can contain websites of official external bodies that are relevant for students, e.g.\ the Studierendenwerk, the DAAD and the local immigration office (Ausländerbehörde). Websites of individual health insurance companies are not added. Answers can only be as correct as these sources. \textit{Changed in meeting 3.}
+    \item[A-07 Use without login.] Users use \textbf{FYNDR AI} without logging in (\reqref{FR-AUTH-001}). A login is only needed for the conversation history and for escalated questions (\reqref{FR-AUTH-003}). Conversations without login are discarded (\reqref{FR-CHAT-005}). Stored data is deleted 6 months after the last message (\reqref{NFR-SEC-003}). \textit{Confirmed in meeting 3.}
+    \item[A-08 Integration.] Integration into the official website of DHBW Ravensburg is not part of the project.
     \item[A-09 Staff availability.] University staff answer escalated questions during their normal working hours. \textbf{FYNDR AI} does not guarantee a response time for human answers.
     \item[A-10 External websites.] The operators of the allowlisted websites permit automated retrieval of their public pages.
+    \item[A-11 Conflicting sources.] Knowledge administrators keep the approved sources consistent and replace or remove outdated documents (\reqref{FR-KB-003}, \reqref{FR-KB-004}). \textbf{FYNDR AI} does not report conflicting information to them. Conflicts that remain are handled by \reqref{FR-ANS-011} and \reqref{FR-ANS-012}.
+    \item[A-12 E-mail service.] An existing e-mail service of the hosting provider or of the university delivers the e-mails of \textbf{FYNDR AI}, i.e.\ login PINs and notifications (\reqref{EXT-COM-007}).
 \end{description}
 
 % ------------------------------------------------------------------------------
@@ -350,7 +392,7 @@ This section specifies the external interfaces between \textbf{FYNDR AI} softwar
 
 
 \req{EXT-UI-001}{Embedded Website Chat Overlay}{High}{
-The system shall provide a conversational chat interface embedded directly as an overlay widget on the official university website, allowing students to initiate and conduct chat sessions without leaving the current webpage (see Figure~\ref{fig:ui_chat_overlay}).
+The system shall provide a conversational chat interface embedded directly as an overlay widget on the official website of DHBW Ravensburg, allowing students to initiate and conduct chat sessions without leaving the current webpage (see Figure~\ref{fig:ui_chat_overlay}).
 }
 
 \begin{figure}[H]
@@ -365,7 +407,7 @@ The user interface specified in \reqref{EXT-UI-001} shall automatically adapt it
 }
 
 \req{EXT-UI-003}{Multilingual Interface and Response Selection}{High}{
-The chat interface shall allow students to select their preferred interaction language and display both UI controls and generated answers in the chosen supported language. Whether the language is choosen automatically, via cookies, written text or a selection has to be determined (TBD-08).
+The chat interface shall allow users to select their preferred interaction language from the supported languages (\reqref{NFR-QA-002}) and display both UI controls and generated answers in the selected language. Users select the language in a dialog when they open the chatbot for the first time and can change it later in the settings menu (\reqref{FR-LANG-007}, \reqref{FR-LANG-001}).
 }
 
 \req{EXT-UI-004}{Clickable Source References}{High}{
@@ -373,15 +415,15 @@ The chat interface shall display clickable hyperlinks or document references alo
 }
 
 \req{EXT-UI-005}{Answer Feedback Mechanism}{Medium}{
-The chat interface shall provide an interactive feedback control (the form of feedback has to be determined (TBD-09)) on each bot response so that students can indicate whether an answer was helpful.
+The chat interface shall provide a feedback control with the two options good and bad on each bot response so that users can rate the answer (\reqref{FR-FB-001}).
 }
 
-\req{EXT-UI-006}{User Escalation Request Interface}{High}{
-When the chatbot detects that a request cannot be answered reliably or requires official human assistance, the chat interface shall display an interactive option allowing the student to escalate the question to university staff (linked to \reqref{EXT-UI-007} and \reqref{EXT-COM-004}).
+\req{EXT-UI-006}{User Escalation Request Interface}{Medium}{
+The chat interface shall provide a control with which a logged-in user can escalate a question to university staff at any time (\reqref{FR-ESC-002}). When the system offers escalation (\reqref{FR-ESC-001}), the chat interface shall display this offer in the conversation. Both lead to the consent form (\reqref{FR-ESC-003}, linked to \reqref{EXT-UI-007} and \reqref{EXT-COM-004}).
 }
 
-\req{EXT-UI-007}{University Staff Escalation Management UI}{High}{
-The system shall provide a dedicated web interface for authorized university staff to view, filter, and respond to escalated student inquiries (see Figure~\ref{fig:ui_questions}, linked to \reqref{EXT-SW-006} and \reqref{EXT-COM-005}).
+\req{EXT-UI-007}{University Staff Escalation Management UI}{Medium}{
+The system shall provide a dedicated web interface in which all authorized university staff share one overview of escalated student inquiries and can view, filter, and respond to them (see Figure~\ref{fig:ui_questions}, linked to \reqref{EXT-SW-006} and \reqref{EXT-COM-005}).
 }
 
 \begin{figure}[H]
@@ -391,7 +433,7 @@ The system shall provide a dedicated web interface for authorized university sta
     \label{fig:ui_questions}
 \end{figure}
 
-\req{EXT-UI-008}{Knowledge Base Administration UI}{High}{
+\req{EXT-UI-008}{Knowledge Base Administration UI}{Medium}{
 The system shall provide an administrative web interface enabling authorized knowledge administrators to upload, update, remove, and whitelist approved university documents and external URLs (see Figure~\ref{fig:ui_manage}, linked to \reqref{EXT-SW-006} and \reqref{EXT-COM-006}).
 }
 
@@ -402,8 +444,8 @@ The system shall provide an administrative web interface enabling authorized kno
     \label{fig:ui_manage}
 \end{figure}
 
-\req{EXT-UI-009}{Conversation History View}{Low}{
-The chat interface shall allow users to view previous messages after a login (TBD-002).
+\req{EXT-UI-009}{Conversation History View}{Medium}{
+The chat interface shall allow logged-in users to view their previous conversations (Section~\ref{sec:feat-hist}).
 }
 
 % ------------------------------------------------------------------------------
@@ -415,7 +457,7 @@ The system shall operate on standard consumer computing hardware, including desk
 }
 
 \req{EXT-HW-002}{Server Hosting Environment}{High}{
-The hosting type for \textbf{FYNDR AI} has to be determined (TBD-004).
+The server components of \textbf{FYNDR AI} (backend, knowledge base, stored conversations and escalated questions) shall run on cloud infrastructure of an external hosting provider, not on local DHBW hardware (\reqref{CON-004}, \reqref{CON-006}).
 }
 
 % ------------------------------------------------------------------------------
@@ -424,7 +466,7 @@ This subsection specifies the interfaces between \textbf{FYNDR AI} and external 
 databases, AI inference services, and authentication providers.
 
 \req{EXT-SW-001}{University Website Host Integration}{High}{
-The chatbot frontend shall integrate into the existing university website without disrupting existing host page functionality, realizing \reqref{EXT-UI-001}.
+The chatbot frontend shall integrate into the existing website of DHBW Ravensburg without disrupting existing host page functionality, realizing \reqref{EXT-UI-001}.
 }
 
 \req{EXT-SW-002}{Approved External Web Content Retrieval Interface}{High}{
@@ -436,19 +478,19 @@ The system shall interface with its internal document storage and retrieval engi
 }
 
 \req{EXT-SW-004}{Large Language Model (LLM) Interface}{High}{
-The system shall interface via a standardized API with a Large Language Model (LLM) service to synthesize natural-language responses in the user's selected language (\reqref{EXT-UI-003}) based strictly on retrieved context from \reqref{EXT-SW-002} and \reqref{EXT-SW-003}.
+The system shall interface via a standardized API with a Large Language Model (LLM) service to synthesize natural-language responses in the user's selected language (\reqref{EXT-UI-003}) based strictly on retrieved context from \reqref{EXT-SW-002} and \reqref{EXT-SW-003}. The language model is selected according to assumption A-01.
 }
 
 \req{EXT-SW-005}{LLM Output Grounding and Guardrail Interface}{High}{
-The interface to the LLM (\reqref{EXT-SW-004}) shall enforce strict system prompts and grounding constraints so that the model refuses to answer non university related questions or answering using unverified external knowledge and triggers the escalation workflow (\reqref{EXT-UI-006}) when confidence is insufficient.
+The interface to the LLM (\reqref{EXT-SW-004}) shall enforce strict system prompts and grounding constraints so that the model refuses to answer questions outside the topic areas of Section 2.2 (\reqref{FR-ANS-010}) or to answer using unverified external knowledge, and states that it cannot answer when no approved source contains the answer (\reqref{FR-ANS-009}).
 }
 
-\req{EXT-SW-006}{University Identity Provider Interface}{High}{
+\req{EXT-SW-006}{University Identity Provider Interface}{Medium}{
 The administrative and staff interfaces (\reqref{EXT-UI-007} and \reqref{EXT-UI-008}) shall interface with the university's existing authentication service to restrict access exclusively to authorized university personnel.
 }
 
-\req{EXT-SW-007}{User Identity Provider Interface}{Medium}{
-The user has an option to login via a identity provider to access their history (TBD-002).
+\req{EXT-SW-007}{User Login Interface}{Medium}{
+The system shall send one-time login PINs to users via the e-mail service (\reqref{EXT-COM-007}) and shall interface with Google as an optional external identity provider (\reqref{FR-AUTH-002}, \reqref{FR-AUTH-008}), so that users without a university account can log in.
 }
 
 \req{EXT-SW-008}{Direct Link Extraction Interface}{Medium}{
@@ -460,7 +502,7 @@ The content retrieval pipeline (\reqref{EXT-SW-002} and \reqref{EXT-SW-003}) sha
 This subsection defines the network protocols, API formats, and external communication channels required by \textbf{FYNDR AI}.
 
 \req{EXT-COM-001}{Encrypted Transport Protocol}{High}{
-All external network communications between end-user browsers, administrative interfaces, and the \textbf{FYNDR AI} backend shall use encrypted to protect user queries and credentials.}
+All external network communications between end-user browsers, administrative interfaces, and the \textbf{FYNDR AI} backend shall use HTTPS with TLS 1.3 (\reqref{NFR-SEC-001}) to protect user queries and credentials.
 }
 
 \req{EXT-COM-002}{Client-Server API Communication}{High}{
@@ -471,16 +513,20 @@ The embedded chat widget (\reqref{EXT-UI-001}) and management interfaces (\reqre
 Outbound internet communication from the \textbf{FYNDR AI} server shall be restricted at the network/application layer to an explicit allowlist of approved external domains, blocking unrestricted internet access.
 }
 
-\req{EXT-COM-004}{Escalation Transmission Channel}{High}{
-When a student initiates an escalation via \reqref{EXT-UI-006}, the system shall transmit the conversation context and user inquiry to the university staff queue (\reqref{EXT-UI-007}) in the foreseen chat.
+\req{EXT-COM-004}{Escalation Transmission Channel}{Medium}{
+When a user initiates an escalation via \reqref{EXT-UI-006} and has given the consent of \reqref{FR-ESC-003}, the system shall transmit the user inquiry, the conversation context and the name and e-mail address of the user to the shared staff overview (\reqref{EXT-UI-007}).
 }
 
-\req{EXT-COM-005}{Escalation Response Delivery Channel}{High}{
-The system shall transmit responses submitted by university staff in \reqref{EXT-UI-007} back to the requesting student via the active chat session.
+\req{EXT-COM-005}{Escalation Response Delivery Channel}{Medium}{
+The system shall transmit responses submitted by university staff in \reqref{EXT-UI-007} into the conversation of the requesting user, translated into the user's language (\reqref{FR-ESC-005}, \reqref{FR-STAFF-008}), and shall notify the user by e-mail (\reqref{FR-ESC-007}).
 }
 
 \req{EXT-COM-006}{Knowledge Repository Synchronization Protocol}{Medium}{
 The backend shall communicate with the persistent knowledge database (\reqref{EXT-SW-003}) over an authenticated internal network connection to read, index, and update approved documents and metadata.
+}
+
+\req{EXT-COM-007}{E-Mail Delivery}{Medium}{
+The system shall send its e-mails, i.e.\ login PINs (\reqref{FR-AUTH-002}) and notifications (\reqref{FR-ESC-007}, \reqref{FR-STAFF-009}), via an existing e-mail service (A-12).
 }
 
 % ------------------------------------------------------------------------------
@@ -493,15 +539,16 @@ This section specifies the functional requirements of \textbf{FYNDR AI}, organiz
 \paragraph{Terms used in this section.}
 \begin{description}
     \item[Approved source] A university document that a knowledge administrator has added, or a website whose domain is on the allowlist (\reqref{EXT-COM-003}).
-    \item[Conversation] A sequence of questions, answers and staff replies between one student and the chatbot. A student can have several conversations. They are stored in the student's account until the student deletes them or the retention period of \reqref{NFR-SEC-003} has expired.
-    \item[Escalated question] A student question that has been forwarded to university staff for a personal reply.
-    \item[Student] In this section, any logged-in user who uses the chatbot.
+    \item[Conversation] A sequence of questions, answers and staff replies between one user and the chatbot. A logged-in user can have several conversations. They are stored in the user's account until the user deletes them or the retention period of \reqref{NFR-SEC-003} has expired. Conversations of users without login are not stored (\reqref{FR-CHAT-005}).
+    \item[Escalated question] A user question that has been forwarded to university staff for a personal reply.
+    \item[Student, user] In this section, any person who uses the chatbot, with or without login. Requirements that need a login say \emph{logged-in user}.
 \end{description}
 
 \paragraph{Sources} Every requirement names its source so that it can be traced back:
 \begin{itemize}
     \item \textbf{[INC]}: Inception Document of FYNDR AI by InterNex (Team 2). ``UC'' refers to a use case in its use-case diagram.
     \item \textbf{[INT-1]}: Initial interview with InterNex on 2026-11-24.
+    \item \textbf{[MTG-3]}: Meeting 3 with InterNex on 2026-12-01 and the written answers of InterNex to the open questions.
     \item \textbf{RE team}: Proposed by the requirements engineering team to close a gap. It still has to be confirmed by the customer. If the proposal answers an open question of the elicitation, the source names this question, for example (open question ``Usage'').
 \end{itemize}
 
@@ -511,16 +558,18 @@ This section specifies the functional requirements of \textbf{FYNDR AI}, organiz
 \label{sec:feat-auth}
 % ------------------------------------------------------------------------------
 \subsubsection{Description and Priority}
-All users log in via an external identity provider (TBD-002). Every user can use the chatbot (Sections~\ref{sec:feat-chat} to~\ref{sec:feat-esc}). The functions for university staff (Section~\ref{sec:feat-staff}) and for knowledge administrators (Section~\ref{sec:feat-kb} and \reqref{FR-FB-004}) additionally require a login via the university identitiy provider. One person can have both roles.
+Every user can use the chatbot without a login (Sections~\ref{sec:feat-chat} to~\ref{sec:feat-lang} and~\ref{sec:feat-fb}). A user who wants to keep the conversation history (Section~\ref{sec:feat-hist}) or forward a question to university staff (Section~\ref{sec:feat-esc}) logs in with a one-time PIN sent to their e-mail address. A login with a Google account is offered as an option ([MTG-3]). The functions for university staff (Section~\ref{sec:feat-staff}) and for knowledge administrators (Section~\ref{sec:feat-kb} and \reqref{FR-FB-003}) require a login via the university identity provider. One person can have both roles.
 
-\textbf{Priority: High.} The login links conversations and escalated questions to a person and protects the staff and administration functions (\reqref{NFR-SEC-002}).
+\textbf{Priority: Medium.} The minimal version needs no login (Section 1.4). The login links conversations and escalated questions to a person and protects the staff and administration functions (\reqref{NFR-SEC-002}).
 
 \subsubsection{Stimulus/Response Sequences}
 \begin{enumerate}
     \item \textbf{Stimulus:} A user who is not logged in opens the chatbot.\\
           \textbf{Response:} The system offers the user to ask questions.
-    \item \textbf{Stimulus:} The user logs in successfully.\\
-          \textbf{Response:} The system offers the user to view their conversation history.
+    \item \textbf{Stimulus:} The user selects the login and enters their e-mail address.\\
+          \textbf{Response:} The system sends a one-time PIN to this address and asks for it.
+    \item \textbf{Stimulus:} The user enters the correct PIN or logs in with a Google account.\\
+          \textbf{Response:} The system offers the user to view their conversation history and to forward questions to university staff.
     \item \textbf{Stimulus:} A logged-in user opens the staff or administration interface.\\
           \textbf{Response:} The system displays the functions of the user's roles.
     \item \textbf{Stimulus (alternative):} A user without the required role opens the staff or administration interface.\\
@@ -530,20 +579,19 @@ All users log in via an external identity provider (TBD-002). Every user can use
 \end{enumerate}
 
 \subsubsection{Functional Requirements}
-\req{FR-AUTH-001}{Chatbot Access for All Users}{High}{
-The system shall allow all users to use the functions of Sections~\ref{sec:feat-auth} to~\ref{sec:feat-lang} and ~\ref{sec:feat-fb}.
+\req{FR-AUTH-001}{Chatbot Access Without Login}{High}{
+The system shall allow all users to use the functions of Sections~\ref{sec:feat-chat} to~\ref{sec:feat-lang} and~\ref{sec:feat-fb} without a login.
 }
 
-\req{FR-AUTH-002}{Login With Identity Provider}{High}{
-The system shall grant access to the users history (\reqref{EXT-UI-009}) after a login.
-If the user is identified as university staff, the system shall grant them access to the administration service (\reqref{EXT-UI-007},\reqref{EXT-UI-008}) \reqref{EXT-SW-006}.
+\req{FR-AUTH-002}{Login With One-Time E-Mail PIN}{Medium}{
+The system shall allow a user to log in by entering an e-mail address and the one-time PIN that the system sends to this address (\reqref{EXT-SW-007}).
 }
 
-\req{FR-AUTH-003}{Chatbot Access for Logged-in Users}{High}{
-The system shall allow every logged-in user to use the functions of Sections~\ref{sec:feat-chat} to~\ref{sec:feat-esc}.
+\req{FR-AUTH-003}{Functions for Logged-in Users}{Medium}{
+The system shall allow only logged-in users to use the conversation history (Section~\ref{sec:feat-hist}, \reqref{EXT-UI-009}) and the human escalation (Section~\ref{sec:feat-esc}).
 }
 
-\req{FR-AUTH-004}{Role Assignment}{High}{
+\req{FR-AUTH-004}{Role Assignment}{Medium}{
 The system shall assign the roles University Staff and Knowledge Administrator to a logged-in user based on the user's group membership in the university identity provider.
 }
 
@@ -559,30 +607,42 @@ The system shall allow a logged-in user to log out.
 The system shall log out a logged-in user after 30 minutes without activity.
 }
 
+\req{FR-AUTH-008}{Login With Google Account}{Low}{
+The system shall allow a user to log in with a Google account as an alternative to \reqref{FR-AUTH-002} (\reqref{EXT-SW-007}).
+}
+
+\req{FR-AUTH-009}{Staff Login With University Identity Provider}{Medium}{
+The system shall require a login via the university identity provider (\reqref{EXT-SW-006}) before it grants access to the staff interface (\reqref{EXT-UI-007}) or the administration interface (\reqref{EXT-UI-008}).
+}
+
 % ------------------------------------------------------------------------------
 \subsection{Chatbot and Conversations}
 \label{sec:feat-chat}
 % ------------------------------------------------------------------------------
 \subsubsection{Description and Priority}
-Users open the chatbot on the university website and talk to it in conversations. The conversations are stored in the users' account, so the user can close the chatbot and continue later on any device. The user can start a new conversation at any time. Earlier conversations are described in Section~\ref{sec:feat-hist}.
+Users open the chatbot on the website of DHBW Ravensburg and talk to it in conversations. Everybody can use the chatbot without a login. The conversation of a user without login is not stored and is discarded when the user closes or reloads the browser tab ([MTG-3], \reqref{FR-CHAT-005}). The conversations of logged-in users are stored in their account, so they can close the chatbot and continue later on any device. The user can start a new conversation at any time. Earlier conversations are described in Section~\ref{sec:feat-hist}.
 
 \textbf{Priority: High.} All other user features depend on it.
 
 \subsubsection{Stimulus/Response Sequences}
 \begin{enumerate}
-    \item \textbf{Stimulus:} The user activates the chatbot button on a page of the university website.\\
+    \item \textbf{Stimulus:} The user activates the chatbot button on a page of the website of DHBW Ravensburg.\\
           \textbf{Response:} The system opens the chat overlay on this page.
     \item \textbf{Stimulus:} The user uses the chatbot for the first time.\\
-          \textbf{Response:} The system displays the data protection notice before the first question.
-    \item \textbf{Stimulus:} The user performs a login.\\
-          \textbf{Response:} The system displays the users' recent conversation.
+          \textbf{Response:} The system displays the language dialog (Section~\ref{sec:feat-lang}) and then the data protection notice before the first question.
+    \item \textbf{Stimulus:} A user without login closes or reloads the browser tab and opens the chatbot again.\\
+          \textbf{Response:} The system displays an empty conversation. The earlier conversation is discarded.
+    \item \textbf{Stimulus:} A user without login logs in during a conversation, e.g.\ to forward a question.\\
+          \textbf{Response:} The system keeps the conversation and stores it in the user's account.
+    \item \textbf{Stimulus:} The user logs in while the current conversation is empty.\\
+          \textbf{Response:} The system displays the user's most recent conversation.
     \item \textbf{Stimulus:} The user starts a new conversation.\\
-          \textbf{Response:} The system displays an empty conversation. The previous conversation remains in the history.
+          \textbf{Response:} The system displays an empty conversation. For a logged-in user, the previous conversation remains in the history.
 \end{enumerate}
 
 \subsubsection{Functional Requirements}
 \req{FR-CHAT-001}{Open the Chatbot}{High}{
-The system shall open the chat overlay (\reqref{EXT-UI-001}) on the current page when the user activates the chatbot button on a page of the university website.
+The system shall open the chat overlay (\reqref{EXT-UI-001}) on the current page when the user activates the chatbot button on a page of the website of DHBW Ravensburg.
 }
 
 \req{FR-CHAT-002}{Data Protection Notice}{High}{
@@ -590,11 +650,19 @@ The system shall display the data protection notice required by \reqref{NFR-SEC-
 }
 
 \req{FR-CHAT-003}{Continue the Most Recent Conversation}{Medium}{
-After a user performs a login, the system shall display the users' recent conversation, also on a different device than before.
+If the current conversation is empty when a user logs in, the system shall display the user's most recent conversation, also on a different device than before.
 }
 
 \req{FR-CHAT-004}{Starting a New Conversation}{Medium}{
 The system shall allow the user to start a new, empty conversation at any time.
+}
+
+\req{FR-CHAT-005}{Discarding Conversations Without Login}{High}{
+The system shall discard the conversation of a user without login when the user closes or reloads the browser tab, starts a new conversation (\reqref{FR-CHAT-004}) or has been inactive for 30 minutes. The system shall not store such a conversation beyond this point.
+}
+
+\req{FR-CHAT-006}{Keeping the Conversation at Login}{Medium}{
+When a user without login logs in during a conversation, the system shall keep the current conversation and store it in the user's account.
 }
 
 % ------------------------------------------------------------------------------
@@ -602,7 +670,26 @@ The system shall allow the user to start a new, empty conversation at any time.
 \label{sec:feat-ans}
 % ------------------------------------------------------------------------------
 \subsubsection{Description and Priority}
-The user asks a question in their own words. The system searches the approved sources, writes an answer and lists the sources it used. The chatbot covers university administration, student services and everyday student life. Course content and academic tutoring are out of scope ([INC] Section 1). If the approved sources do not contain the answer, the system says so and offers to forward the question to university staff (Section~\ref{sec:feat-esc}). That answers are based only on approved sources and contain no binding official decisions is specified in \reqref{NFR-SAFE-002} and \reqref{NFR-SAFE-001}.
+The user asks a question in their own words. The system searches the approved sources, writes an answer and lists the sources it used. The chatbot covers the topic areas of Section 2.2, i.e.\ university administration, student services and student life at DHBW Ravensburg, including topics such as health insurance, visa, housing and financing if an approved source covers them. Course content, academic tutoring and general questions about life in Germany are out of scope ([INC] Section 1, [MTG-3]). If the approved sources do not contain the answer, the system says so and offers to forward the question to university staff (Section~\ref{sec:feat-esc}). That answers are based only on approved sources and contain no binding official decisions is specified in \reqref{NFR-SAFE-002} and \reqref{NFR-SAFE-001}.
+
+If approved sources contain contradicting information, the system decides by the rules that InterNex defined in their answers to the open questions (Table~\ref{tab:conflict-rules}). If these rules do not resolve the conflict, the system does not guess ([MTG-3]). Rule 5 is not applied by the system. Knowledge administrators resolve such conflicts by maintaining the sources (A-11).
+
+\begin{table}[H]
+    \centering
+    \caption{Rules for contradicting information in approved sources, in order of priority}
+    \label{tab:conflict-rules}
+    \begin{tabularx}{\textwidth}{c l X}
+        \toprule
+        \textbf{No.} & \textbf{Rule} & \textbf{Decision} \\
+        \midrule
+        1 & Superseding document & If one document explicitly replaces or updates another, use the newer approved version. \\
+        2 & Validity and effective date & Prefer the document that is currently in force, not an expired or outdated one. \\
+        3 & Issuing authority & Prefer the document issued by the office that is officially responsible for the topic. \\
+        4 & Specificity & Prefer a document that specifically addresses the question over a general university handbook. \\
+        5 & Administrator verification & A knowledge administrator decides and updates the approved sources (A-11). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
 \textbf{Priority: High.} Answering questions is the main purpose of the system.
 
@@ -616,8 +703,10 @@ The user asks a question in their own words. The system searches the approved so
           \textbf{Response:} The system answers it in the context of the previous messages.
     \item \textbf{Stimulus (alternative):} The user asks a question that the approved sources cannot answer.\\
           \textbf{Response:} The system states that it cannot answer the question and offers to forward it to university staff.
-    \item \textbf{Stimulus (alternative):} The user asks a question outside the scope, for example for help with a mathematics exercise.\\
-          \textbf{Response:} The system replies that it cannot help with this topic and names the topics it can answer.
+    \item \textbf{Stimulus (alternative):} The user asks a question outside the topic areas of Section 2.2, for example for help with a mathematics exercise or a general question about life in Germany.\\
+          \textbf{Response:} The system replies that it is not designed to answer this question and names the topic areas it can answer.
+    \item \textbf{Stimulus (alternative):} Two approved documents state different examination registration deadlines, and rules 1 to 4 of Table~\ref{tab:conflict-rules} do not decide between them.\\
+          \textbf{Response:} The system shows both deadlines with their sources, states that it cannot determine which one is currently valid and refers the user to the examination office.
 \end{enumerate}
 
 \subsubsection{Functional Requirements}
@@ -633,7 +722,7 @@ The system shall display an answer to the question in the conversation that is b
 }
 
 \req{FR-ANS-004}{Follow-Up Questions}{Medium}{
-The system shall take the previous questions and answers of the current conversation into account when it answers a question.
+The system shall take all previous questions and answers of the current conversation into account when it answers a question.
 }
 
 \req{FR-ANS-005}{Clarifying Questions}{Medium}{
@@ -653,15 +742,19 @@ When the student selects a source reference, the system shall open the reference
 }
 
 \req{FR-ANS-009}{No Suitable Information Found}{High}{
-If the approved sources contain no information that answers the question, the system shall tell the student that it cannot answer the question from the approved sources. The system shall then offer the user to forward the question to university staff (\reqref{FR-ESC-002}).
+If the approved sources contain no information that answers the question, the system shall tell the user that it cannot answer the question from the approved sources. The offer to forward the question to university staff is specified in \reqref{FR-ESC-001}.
 }
 
 \req{FR-ANS-010}{Out-of-Scope Questions}{High}{
-If a question does not concern university administration, student services or student life, the system shall reply that it cannot help with this topic and name the topics it can answer.
+If a question does not belong to the topic areas listed in Section 2.2, the system shall reply that it is not designed to answer this question and name the topic areas it can answer. This includes general questions about life in Germany that are not related to studying at DHBW Ravensburg.
 }
 
-\req{FR-ANS-011}{Precedence of University Documents}{Medium}{
-If an approved university document and an approved external website contain contradicting information on the same question, the system shall base the answer on the university document.
+\req{FR-ANS-011}{Rules for Contradicting Information}{Medium}{
+If approved sources contain contradicting information on the same question, the system shall base the answer on the source selected by the first of the rules 1 to 4 in Table~\ref{tab:conflict-rules} that decides between them.
+}
+
+\req{FR-ANS-012}{Unresolved Contradicting Information}{High}{
+If the rules of \reqref{FR-ANS-011} do not decide between contradicting approved sources, the system shall not choose one of them. It shall show the contradicting statements with their sources, state that it cannot determine which one is currently valid and refer the user to the responsible office.
 }
 
 % ------------------------------------------------------------------------------
@@ -669,33 +762,37 @@ If an approved university document and an approved external website contain cont
 \label{sec:feat-lang}
 % ------------------------------------------------------------------------------
 \subsubsection{Description and Priority}
-International and exchange students are a main target group ([INC] Section 5). The student chooses the language of the user interface and of the answers from the supported languages (\reqref{NFR-QA-002}). The system saves the choice in the users' account. The approved sources keep their original language. Only the answers are written in the selected language.
+International and exchange students are a main target group ([INC] Section 5). The user chooses the language of the user interface and of the answers from the supported languages (\reqref{NFR-QA-002}). When the user opens the chatbot for the first time, a dialog asks for the language, with the language of the web browser preselected. Later, the user can change the language in the settings menu ([MTG-3]). For a user without login, the system saves the choice in the web browser. For a logged-in user, it saves the choice in the user's account. The approved sources keep their original language. Only the answers are written in the selected language.
 
 \textbf{Priority: High.} Without it, the system does not reach one of its main target groups.
 
 \subsubsection{Stimulus/Response Sequences}
 \begin{enumerate}
-    \item \textbf{Stimulus:} The users uses the chatbot for the first time.\\
-          \textbf{Response:} The system displays the user interface in the language of the web browser if it is supported, otherwise in English.
-    \item \textbf{Stimulus:} The user selects another language.\\
+    \item \textbf{Stimulus:} The user opens the chatbot for the first time and no language is saved.\\
+          \textbf{Response:} The system displays the language dialog with the language of the web browser preselected if it is supported, otherwise English.
+    \item \textbf{Stimulus:} The user confirms or changes the language in the dialog.\\
+          \textbf{Response:} The system displays the user interface in this language and saves the choice.
+    \item \textbf{Stimulus:} The user selects another language in the settings menu.\\
           \textbf{Response:} The system displays the user interface and all following answers in the new language and saves the choice. Earlier messages stay unchanged.
+    \item \textbf{Stimulus:} A user without login opens the chatbot again in the same web browser.\\
+          \textbf{Response:} The system uses the language saved in the web browser and does not display the dialog.
     \item \textbf{Stimulus:} The user logs in on another device.\\
-          \textbf{Response:} The system uses the saved language.
+          \textbf{Response:} The system uses the language saved in the user's account.
     \item \textbf{Stimulus:} With English selected, the user asks a question that only a German document answers.\\
           \textbf{Response:} The system answers in English and marks the reference as a German source.
 \end{enumerate}
 
 \subsubsection{Functional Requirements}
 \req{FR-LANG-001}{Selecting the Language}{High}{
-The system shall allow the user to select the language from the supported languages (\reqref{NFR-QA-002}) at any time.
+The system shall allow the user to select the language from the supported languages (\reqref{NFR-QA-002}) in the settings menu of the chat overlay at any time.
 }
 
 \req{FR-LANG-002}{Default Language}{Medium}{
-When the user uses the chatbot for the first time, the system shall preselect the language of the users' web browser if it is supported, and English otherwise.
+In the language dialog (\reqref{FR-LANG-007}), the system shall preselect the language of the user's web browser if it is supported, and English otherwise.
 }
 
-\req{FR-LANG-003}{Saved Language}{Medium}{
-The system shall save the selected language in the users' account and use it for all following conversations, also on other devices.
+\req{FR-LANG-003}{Saved Language in the Account}{Medium}{
+For a logged-in user, the system shall save the selected language in the user's account and use it for all following conversations after each login, also on other devices.
 }
 
 \req{FR-LANG-004}{Answers in the Selected Language}{High}{
@@ -710,34 +807,42 @@ After the user has changed the language, the system shall display the user inter
 The system shall show the language of a referenced source next to the reference if it differs from the selected language.
 }
 
+\req{FR-LANG-007}{Language Dialog on First Use}{High}{
+When the user opens the chatbot and no language is saved for the user (\reqref{FR-LANG-003}, \reqref{FR-LANG-008}), the system shall display a dialog for selecting the language before the user can send the first question.
+}
+
+\req{FR-LANG-008}{Saved Language in the Browser}{Medium}{
+For a user without login, the system shall save the selected language in the local storage of the web browser and use it when the user opens the chatbot again in the same browser.
+}
+
 % ------------------------------------------------------------------------------
 \subsection{Conversation History}
 \label{sec:feat-hist}
 % ------------------------------------------------------------------------------
 \subsubsection{Description and Priority}
-Users can read their earlier conversations again ([INC] UC ``View Conversation History''). Because the conversations are stored in the users' account, the history is available on every device. Each users sees only their own conversations and can delete a conversation at any time.
+Logged-in users can read their earlier conversations again ([INC] UC ``View Conversation History''). Because the conversations are stored in the user's account, the history is available on every device. Each user sees only their own conversations and can delete a conversation at any time. Users without login have no history, their conversation is discarded (\reqref{FR-CHAT-005}). The system deletes stored conversations 6 months after their last message (\reqref{NFR-SEC-003}, [MTG-3]).
 
-\textbf{Priority: Medium.} With the login, the history is available on every device. The RE team therefore proposes Medium instead of the Low priority of the related interface requirement \reqref{EXT-UI-009}.
+\textbf{Priority: Medium.} The history needs the user login and is not part of the minimal version (Section 1.4). The related interface requirement \reqref{EXT-UI-009} has the same priority.
 
 \subsubsection{Stimulus/Response Sequences}
 \begin{enumerate}
     \item \textbf{Stimulus:} The user opens the history.\\
-          \textbf{Response:} The system displays a list of the uers' conversations, the newest first.
+          \textbf{Response:} The system displays a list of the user's conversations, the newest first.
     \item \textbf{Stimulus:} The user selects a conversation.\\
           \textbf{Response:} The system displays all its messages. The user can ask further questions in it.
     \item \textbf{Stimulus:} The user chooses to delete a conversation.\\
           \textbf{Response:} The system warns about escalated questions without a reply, asks for confirmation and deletes the conversation.
-    \item \textbf{Stimulus:} The system detects a conversation that has not been used in a certain time.\\
-          \textbf{Response:} The system deletes the conversation.
+    \item \textbf{Stimulus:} The last message of a conversation is 6 months old.\\
+          \textbf{Response:} The system deletes the conversation together with its escalated questions (\reqref{NFR-SEC-003}).
 \end{enumerate}
 
 \subsubsection{Functional Requirements}
 \req{FR-HIST-001}{Only Own Conversations}{High}{
-The system shall show each user only the conversations of the users' own account.
+The system shall show each user only the conversations of the user's own account.
 }
 
 \req{FR-HIST-002}{List of Conversations}{Medium}{
-The system shall show the ujser a list of the users' conversations, the newest first, each with its date and its first question.
+The system shall show the user a list of the user's conversations, the newest first, each with its date and its first question.
 }
 
 \req{FR-HIST-003}{Opening a Conversation}{Medium}{
@@ -765,15 +870,15 @@ When the user deletes a conversation, the system shall set every escalated quest
 \label{sec:feat-fb}
 % ------------------------------------------------------------------------------
 \subsubsection{Description and Priority}
-Users can rate each answer ([INC] UC ``Submit Feedback'', \reqref{EXT-UI-005}). Knowledge administrators use the answers rated as not helpful to find missing or outdated sources. The feedback is stored without the identity of the student.
+Users can rate each answer as good or bad ([INC] UC ``Submit Feedback'', \reqref{EXT-UI-005}, [MTG-3]). Other forms of feedback, e.g.\ free text, are not collected. Knowledge administrators use the answers rated as bad to find missing or outdated sources. The feedback is stored without the identity of the user.
 
 \textbf{Priority: Low.} Feedback improves the answers over time, but the chatbot works without it.
 
 \subsubsection{Stimulus/Response Sequences}
 \begin{enumerate}
-    \item \textbf{Stimulus:} The user rates an answer as helpful.\\
+    \item \textbf{Stimulus:} The user rates an answer as good.\\
           \textbf{Response:} The system stores the rating and marks the answer as rated.
-    \item \textbf{Stimulus:} The user rates an answer as not helpful.\\
+    \item \textbf{Stimulus:} The user rates an answer as bad.\\
           \textbf{Response:} The system stores the rating and marks the answer as rated.
     \item \textbf{Stimulus:} A knowledge administrator opens the feedback overview.\\
           \textbf{Response:} The system lists all rated answers.
@@ -781,7 +886,7 @@ Users can rate each answer ([INC] UC ``Submit Feedback'', \reqref{EXT-UI-005}). 
 
 \subsubsection{Functional Requirements}
 \req{FR-FB-001}{Rating an Answer}{Medium}{
-The system shall allow the student to rate each answer.
+The system shall allow the user to rate each answer as either good or bad.
 }
 
 \req{FR-FB-002}{Storing Feedback}{Medium}{
@@ -797,7 +902,7 @@ The system shall show knowledge administrators, in the administration interface 
 \label{sec:feat-esc}
 % ------------------------------------------------------------------------------
 \subsubsection{Description and Priority}
-If the chatbot cannot answer a question, or the question needs an official decision, the user can forward it to university staff ([INC] UC ``Request Human Assistance'', [INT-1]). The staff reply appears in the same conversation and is marked as a reply from a person. The user is informed about the reply by e-mail. Table~\ref{tab:esc-status} defines the status values of an escalated question that are used in this section and in Section~\ref{sec:feat-staff}.
+If the chatbot cannot answer a question, the question needs an official decision, or the user wants a personal answer, a logged-in user can forward the question to university staff ([INC] UC ``Request Human Assistance'', [INT-1], [MTG-3]). The user can do this at any time, not only when the system offers it. Before forwarding, the user enters their name in a consent form and agrees that university staff see this name, the e-mail address of the login, the question and the conversation context. Without this consent, the question is not forwarded. The staff reply appears in the same conversation in the user's language and is marked as a reply from a person. The user is informed about the reply by e-mail. The user cannot reply to a staff reply. For a further question to staff, the user forwards a new question. Table~\ref{tab:esc-status} defines the status values of an escalated question that are used in this section and in Section~\ref{sec:feat-staff}.
 
 \begin{table}[H]
     \centering
@@ -808,45 +913,51 @@ If the chatbot cannot answer a question, or the question needs an official decis
         \textbf{Status} & \textbf{Meaning} \\
         \midrule
         Open        & The user has forwarded the question. No staff member has taken it over yet. \\
-        Answered    & A staff member has sent a reply (\reqref{FR-STAFF-006}). \\
-        Closed      & A staff member has closed the question without a reply and entered a reason (\reqref{FR-STAFF-007}), or the user has deleted the conversation (\reqref{FR-HIST-007}). \\
+        Answered    & A staff member has sent a reply (\reqref{FR-STAFF-004}). \\
+        Closed      & A staff member has closed the question without a reply and entered a reason (\reqref{FR-STAFF-005}), or the user has deleted the conversation (\reqref{FR-HIST-007}). \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-\textbf{Priority: High.} According to [INT-1], the customer expects that questions the chatbot cannot answer reach a person.
+\textbf{Priority: Medium.} According to [INT-1], the customer expects that questions the chatbot cannot answer reach a person. The escalation needs the user login and the staff interface and is therefore not part of the minimal version (Section 1.4).
 
 \subsubsection{Stimulus/Response Sequences}
 \begin{enumerate}
     \item \textbf{Stimulus:} The system cannot answer a question (\reqref{FR-ANS-009}), or the question requires an official decision.\\
           \textbf{Response:} The system offers to forward the question to university staff.
-    \item \textbf{Stimulus:} The user accepts the offer.\\
-          \textbf{Response:} The system forwards the question to university staff and shows the status Open in the conversation.
+    \item \textbf{Stimulus:} The user accepts the offer, or selects the escalation control for any question of the conversation.\\
+          \textbf{Response:} If the user is not logged in, the system asks the user to log in (\reqref{FR-AUTH-002}). Then it displays the consent form.
+    \item \textbf{Stimulus:} The user enters their name and gives the consent.\\
+          \textbf{Response:} The system forwards the question to university staff, shows the status Open in the conversation and notifies the staff by e-mail (\reqref{FR-STAFF-009}).
+    \item \textbf{Stimulus (alternative):} The user cancels the consent form.\\
+          \textbf{Response:} The system does not forward the question.
     \item \textbf{Stimulus:} A staff member sends a reply (Section~\ref{sec:feat-staff}).\\
-          \textbf{Response:} The system displays the reply in the conversation, marked as a reply from university staff, shows the status Answered and informs the user by e-mail.
+          \textbf{Response:} The system displays the reply in the user's language in the conversation, marked as a reply from university staff, shows the status Answered and informs the user by e-mail.
     \item \textbf{Stimulus:} The user opens the chatbot later, also on another device.\\
           \textbf{Response:} The system shows an indicator for the unread reply on the chatbot button and displays the reply in the conversation.
+    \item \textbf{Stimulus:} The user wants to answer the staff reply.\\
+          \textbf{Response:} The system offers no reply function for the staff reply. The user can forward a new question instead.
 \end{enumerate}
 
 \subsubsection{Functional Requirements}
-\req{FR-ESC-001}{Offering Escalation}{High}{
+\req{FR-ESC-001}{Offering Escalation}{Medium}{
 The system shall offer the user to forward a question to university staff when it cannot answer the question (\reqref{FR-ANS-009}) or when the question requires an official decision (\reqref{NFR-SAFE-001}).
 }
 
 \req{FR-ESC-002}{Escalation on User Request}{Medium}{
-The system shall not allow the user to forward any question of a conversation to university staff, when the system has not offered it.
+The system shall allow a logged-in user to forward any question of a conversation to university staff, also when the system has not offered it.
 }
 
-\req{FR-ESC-003}{Confirmation Before Forwarding}{High}{
-The system shall forward a question to university staff only after the user has approved it.
+\req{FR-ESC-003}{Consent Form}{Medium}{
+Before it forwards a question to university staff, the system shall display a consent form in which the user enters their name and agrees that university staff see this name, the e-mail address of the login, the question and its conversation context.
 }
 
 \req{FR-ESC-004}{Escalation Status}{Medium}{
 The system shall display the current status (Table~\ref{tab:esc-status}) of each escalated question in the conversation, including the reason if the status is Closed.
 }
 
-\req{FR-ESC-005}{Displaying the Staff Reply}{High}{
-The system shall display the reply of a staff member in the conversation of the escalated question and mark it as a reply from university staff.
+\req{FR-ESC-005}{Displaying the Staff Reply}{Medium}{
+The system shall display the reply of a staff member in the conversation of the escalated question, in the language selected by the user (\reqref{FR-STAFF-008}), and mark it as a reply from university staff.
 }
 
 \req{FR-ESC-006}{Indicator for Unread Replies}{Low}{
@@ -854,7 +965,15 @@ The system shall show an indicator on the chatbot button while a staff reply exi
 }
 
 \req{FR-ESC-007}{E-Mail Notification}{Medium}{
-When a staff member has replied to an escalated question, the system shall send an e-mail without the content of the reply to the users' e-mail address, stating that a reply is available.
+When a staff member has replied to an escalated question, the system shall send an e-mail without the content of the reply to the user's e-mail address, stating that a reply is available.
+}
+
+\req{FR-ESC-008}{No Forwarding Without Consent}{High}{
+The system shall forward a question to university staff only after the user has entered a name and given the consent in the form of \reqref{FR-ESC-003}. If the user cancels the form, the system shall not forward the question.
+}
+
+\req{FR-ESC-009}{No Reply to Staff Replies}{Medium}{
+The system shall not offer the user a function to reply to a staff reply. For a further question to university staff, the system shall offer the user to forward a new question (\reqref{FR-ESC-002}).
 }
 
 % ------------------------------------------------------------------------------
@@ -862,9 +981,9 @@ When a staff member has replied to an escalated question, the system shall send 
 \label{sec:feat-staff}
 % ------------------------------------------------------------------------------
 \subsubsection{Description and Priority}
-Staff members with the role University Staff see the escalated questions in a list, take over a question, and answer it or close it with a reason (\reqref{EXT-UI-007}, \reqref{NFR-BR-002}). All escalated questions go to one shared list. Routing to specific offices, such as the International Office, is not planned (open question ``Escalation routing''). Staff members are not notified about new questions and check the list themselves (open question ``Notifications'').
+Staff members with the role University Staff see the escalated questions in a list, take over a question, and answer it or close it with a reason (\reqref{EXT-UI-007}, \reqref{NFR-BR-002}). All escalated questions go to one shared overview, and every staff member with this role can answer every question ([MTG-3]). Routing to specific offices, such as the International Office, is not planned. Staff members receive an e-mail for each new escalated question ([MTG-3]). Users and staff each keep their own language. Staff read a German translation of questions in other languages and write their replies in German. The system translates the replies into the language selected by the user ([MTG-3], A-03). Staff see the name and e-mail address that the user shared in the consent form (\reqref{FR-ESC-003}).
 
-\textbf{Priority: High.} Without this feature, escalated questions are never answered.
+\textbf{Priority: Medium.} Without this feature, escalated questions are never answered. Like the escalation (Section~\ref{sec:feat-esc}), it is not part of the minimal version (Section 1.4).
 
 \subsubsection{Stimulus/Response Sequences}
 \begin{enumerate}
@@ -873,30 +992,38 @@ Staff members with the role University Staff see the escalated questions in a li
     \item \textbf{Stimulus:} The staff member opens a question.\\
           \textbf{Response:} The system displays the question and its context with a German translation if the question is in another language.
     \item \textbf{Stimulus:} The staff member writes a reply and sends it.\\
-          \textbf{Response:} The system delivers the reply to the users' conversation and sets the status to Answered.
+          \textbf{Response:} The system translates the reply into the user's language if needed, delivers it to the user's conversation, sets the status to Answered and notifies the user by e-mail.
     \item \textbf{Stimulus (alternative):} The staff member closes the question and enters a reason.\\
           \textbf{Response:} The system sets the status to Closed and shows the reason to the user.
 \end{enumerate}
 
 \subsubsection{Functional Requirements}
-\req{FR-STAFF-001}{List of Escalated Questions}{High}{
-The system shall show university staff a list of all escalated questions with submission time, language and status, sorted by submission time with the oldest question first.
+\req{FR-STAFF-001}{List of Escalated Questions}{Medium}{
+The system shall show all members of university staff the same shared list of all escalated questions with submission time, language and status, sorted by submission time with the oldest question first.
 }
 
-\req{FR-STAFF-002}{Question Details}{High}{
-For a selected escalated question, the system shall show the question, the conversation context forwarded with it.
+\req{FR-STAFF-002}{Question Details}{Medium}{
+For a selected escalated question, the system shall show the question, the conversation context forwarded with it and the name and e-mail address that the user shared in the consent form (\reqref{FR-ESC-003}).
 }
 
 \req{FR-STAFF-003}{Translation for Staff}{Medium}{
 If an escalated question is not in German, the system shall show a German translation of the question and its context next to the original text.
 }
 
-\req{FR-STAFF-004}{Replying to a Question}{High}{
-When a staff member sends a reply to an escalated question, the system shall deliver the reply to the users' conversation (\reqref{FR-ESC-005}) and set the status to Answered.
+\req{FR-STAFF-004}{Replying to a Question}{Medium}{
+The system shall allow every member of university staff to reply to every escalated question in the shared list. When a staff member sends a reply, the system shall deliver the reply to the user's conversation (\reqref{FR-ESC-005}) and set the status to Answered.
 }
 
 \req{FR-STAFF-005}{Closing Without Reply}{Medium}{
 The system shall allow a staff member to close an escalated question without a reply only after the staff member has entered a reason.
+}
+
+\req{FR-STAFF-008}{Translation of Staff Replies}{Medium}{
+If the language selected by the user is not German, the system shall translate the reply of the staff member into the user's language before it delivers the reply, and mark the reply as translated by the system.
+}
+
+\req{FR-STAFF-009}{E-Mail Notification of Staff}{Medium}{
+When a user forwards a new question, the system shall send an e-mail without the content of the question to every member of university staff, stating that a new escalated question is available.
 }
 
 % ------------------------------------------------------------------------------
@@ -904,9 +1031,9 @@ The system shall allow a staff member to close an escalated question without a r
 \label{sec:feat-kb}
 % ------------------------------------------------------------------------------
 \subsubsection{Description and Priority}
-Knowledge administrators maintain the approved sources: university documents and the allowlist of external website domains ([INC] UC ``Manage Approved Knowledge Sources'', \reqref{EXT-UI-008}). Only knowledge administrators may change the approved sources (\reqref{NFR-BR-001}). The chatbot uses changes within the time defined in \reqref{NFR-QA-004}.
+Knowledge administrators maintain the approved sources: university documents and the allowlist of external website domains ([INC] UC ``Manage Approved Knowledge Sources'', \reqref{EXT-UI-008}). Only knowledge administrators may change the approved sources (\reqref{NFR-BR-001}). The chatbot uses changes within the time defined in \reqref{NFR-QA-004}. Besides university websites, the allowlist can contain websites of official external bodies such as the Studierendenwerk, the DAAD and the local immigration office (A-06).
 
-\textbf{Priority: High.} Without approved sources, the chatbot cannot answer any question.
+\textbf{Priority: Medium.} The administration interface is not part of the minimal version (Section 1.4). Without approved sources, however, the chatbot cannot answer any question. In the minimal version, the knowledge administrators therefore select the initial sources, and the developers load them during installation (\reqref{FR-KB-008}, High).
 
 \subsubsection{Stimulus/Response Sequences}
 \begin{enumerate}
@@ -923,23 +1050,23 @@ Knowledge administrators maintain the approved sources: university documents and
 \end{enumerate}
 
 \subsubsection{Functional Requirements}
-\req{FR-KB-001}{List of Approved Sources}{High}{
+\req{FR-KB-001}{List of Approved Sources}{Medium}{
 The system shall show knowledge administrators a list of all approved sources with title, type (document or website), processing status (\reqref{FR-KB-006}) and date of the last change (\reqref{EXT-UI-008}).
 }
 
-\req{FR-KB-002}{Adding a Document}{High}{
+\req{FR-KB-002}{Adding a Document}{Medium}{
 The system shall allow knowledge administrators to add a university document with a title as an approved source.
 }
 
-\req{FR-KB-003}{Replacing a Document}{High}{
+\req{FR-KB-003}{Replacing a Document}{Medium}{
 When a knowledge administrator replaces an approved document with a new version, the system shall use only the new version for answers once the change has taken effect (\reqref{NFR-QA-004}).
 }
 
-\req{FR-KB-004}{Removing a Source}{High}{
+\req{FR-KB-004}{Removing a Source}{Medium}{
 When a knowledge administrator removes an approved source, the system shall no longer use it for answers or references once the change has taken effect (\reqref{NFR-QA-004}).
 }
 
-\req{FR-KB-005}{Adding a Website Domain}{High}{
+\req{FR-KB-005}{Adding a Website Domain}{Medium}{
 The system shall allow knowledge administrators to add an external website domain to the allowlist (\reqref{EXT-COM-003}).
 }
 
@@ -949,6 +1076,10 @@ The system shall show for each approved source whether it is used for answers (A
 
 \req{FR-KB-007}{Change Log}{Low}{
 The system shall keep a change log, visible to knowledge administrators, that records each change to the approved sources with date, time, knowledge administrator and type of change.
+}
+
+\req{FR-KB-008}{Initial Approved Sources}{High}{
+The system shall use the documents and the allowlist of website domains that are loaded during installation as approved sources, also without the administration interface (\reqref{EXT-UI-008}).
 }
 
 
@@ -975,7 +1106,7 @@ The system shall support at least 50 users chatting at the same time without exc
 \subsection{Safety Requirements}
 
 \req{NFR-SAFE-001}{No Binding Official Decisions}{High}{
-The chatbot shall not give binding legal, medical or official decisions. For such questions it shall point to the responsible university office and offer the escalation option (\reqref{EXT-UI-006}).
+The chatbot shall not give binding legal, medical or official decisions. For such questions it shall point to the responsible university office. The offer to forward such questions to university staff is specified in \reqref{FR-ESC-001}.
 }
 
 \req{NFR-SAFE-002}{Answers Only From Approved Sources}{High}{
@@ -985,15 +1116,23 @@ The chatbot shall only answer based on approved sources (\reqref{EXT-SW-002}, \r
 \subsection{Security Requirements}
 
 \req{NFR-SEC-001}{Encrypted Communication}{High}{
-All communication between browsers and the backend shall be encrypted using TLS 1.3 or higher, as required by \reqref{EXT-COM-001}.
+All communication between browsers and the backend shall use HTTPS and be encrypted with TLS 1.3 or a later version, as required by \reqref{EXT-COM-001}.
 }
 
 \req{NFR-SEC-002}{Restricted Staff and Admin Access}{High}{
-Only authorized university staff shall be able to access the escalation management (\reqref{EXT-UI-007}) and the knowledge base administration (\reqref{EXT-UI-008}), using the university login (\reqref{EXT-SW-006}).
+Only the staff members to whom the university has assigned the role University Staff or Knowledge Administrator (\reqref{FR-AUTH-004}) shall be able to access the escalation management (\reqref{EXT-UI-007}) and the knowledge base administration (\reqref{EXT-UI-008}), respectively. Access shall require authentication with the university login (\reqref{EXT-SW-006}) and shall be checked against these roles.
 }
 
 \req{NFR-SEC-003}{Data Protection (GDPR)}{High}{
-The system shall follow the GDPR. Chat conversations shall only be stored as long as needed and shall be deleted automatically after 30 days. Students shall be informed about this before their first question.
+The system shall follow the GDPR. The system shall delete stored conversations, including their escalated questions and staff replies, automatically 6 months after the last message of the conversation. Stored feedback (\reqref{FR-FB-002}) shall be deleted 6 months after it was submitted. Conversations of users without login are not stored (\reqref{FR-CHAT-005}). Users shall be informed about this before their first question.
+}
+
+\req{NFR-SEC-004}{Encryption of Stored Data}{High}{
+The system shall store sensitive data, i.e.\ the conversations of logged-in users, the escalated questions with the name and e-mail address of the user and the login data, only in encrypted form (A-05).
+}
+
+\req{NFR-SEC-005}{Security Updates}{Medium}{
+The operators shall install available security updates for all software components of \textbf{FYNDR AI} at least once a month.
 }
 
 \subsection{Software Quality Attributes}
@@ -1003,8 +1142,31 @@ A new student shall be able to ask a question and understand the answer without 
 }
 
 \req{NFR-QA-002}{Supported Languages}{High}{
-The system shall support at least German and English for the interface and the answers (\reqref{EXT-UI-003}).
+The system shall support the 20 languages of Table~\ref{tab:languages} for the user interface and for the answers (\reqref{EXT-UI-003}). The list contains the 20 most spoken languages by total number of speakers according to the Wikipedia article ``List of languages by total number of speakers'' (table based on Ethnologue 2026, accessed 1 December 2026, see References). Egyptian Arabic (rank 15 in the article) is counted as Arabic, because written answers use Modern Standard Arabic. As a result, Hausa and Turkish, which share the next rank with 94 million speakers each, are both included. German and English are part of the list.
 }
+
+\begin{table}[H]
+    \centering
+    \caption{Supported languages of NFR-QA-002 with total speakers (first and second language) in millions}
+    \label{tab:languages}
+    \begin{tabularx}{\textwidth}{r X r r X r}
+        \toprule
+        \textbf{No.} & \textbf{Language} & \textbf{Speakers} & \textbf{No.} & \textbf{Language} & \textbf{Speakers} \\
+        \midrule
+        1 & English & 1{,}493 & 11 & Russian & 210 \\
+        2 & Mandarin Chinese & 1{,}183 & 12 & German & 133 \\
+        3 & Hindi & 611 & 13 & Japanese & 126 \\
+        4 & Spanish & 561 & 14 & Nigerian Pidgin & 121 \\
+        5 & Arabic & 335 & 15 & Marathi & 99 \\
+        6 & French & 334 & 16 & Vietnamese & 97 \\
+        7 & Bengali & 274 & 17 & Telugu & 96 \\
+        8 & Portuguese & 269 & 18 & Swahili & 95 \\
+        9 & Indonesian & 255 & 19 & Hausa & 94 \\
+        10 & Urdu & 246 & 20 & Turkish & 94 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
 
 \req{NFR-QA-003}{Availability}{Medium}{
 The chatbot shall be available at least 99\% of the time during the lecture period, excluding planned maintenance.
@@ -1047,11 +1209,18 @@ There are no remaining requirements not fitting into the defined categories.
 \begin{description}
     \item[AI] Artificial intelligence.
     \item[Allowlist] List of external websites that a knowledge administrator has approved as sources.
+    \item[Consent form] Form in which a user enters their name and agrees that university staff see the name, the e-mail address and the question before it is escalated (\reqref{FR-ESC-003}).
     \item[DHBW] Duale Hochschule Baden-Württemberg.
     \item[Escalation] Handing over a question from the chatbot to university staff.
     \item[GDPR] General Data Protection Regulation, Regulation (EU) 2016/679.
+    \item[HTTPS] Hypertext Transfer Protocol Secure, HTTP over an encrypted TLS connection.
+    \item[Identity provider] Service that authenticates users, here the university identity provider for staff and knowledge administrators and Google as an optional login for users.
     \item[Knowledge base] The approved university documents and allowlisted webpages that FYNDR AI answers from.
     \item[LLM] Large language model, an AI model that generates text.
+    \item[Local storage] Storage area of the web browser in which a website can keep small amounts of data on the user's device.
+    \item[Minimal version] The version of FYNDR AI that consists of all High requirements (Section 1.4).
+    \item[One-time PIN] Short code that the system sends to the user's e-mail address and that is valid for one login only.
+    \item[RAG] Retrieval-augmented generation. The language model writes the answer from passages that a search in the approved sources has found.
     \item[SRS] Software Requirements Specification.
     \item[TBD] To Be Determined.
     \item[TLS] Transport Layer Security, protocol for encrypted network connections.
@@ -1061,29 +1230,33 @@ There are no remaining requirements not fitting into the defined categories.
 
 \section{Analysis Models}
 \begin{figure}[H]
-  \center 
+  \centering
   \includegraphics[width=\linewidth]{Initial-use-case-diagramm.png}
-  \caption{Initial use case diagramm for FYNDR AI}
+  \caption{Initial use case diagram for FYNDR AI from the inception document}
 \end{figure}
 
 \section{To Be Determined List}
+Version 1.1 closes all open points of version 1.0 based on the answers of InterNex to the open questions and on meeting 3 (2026-12-01). The points stay in this list for traceability. No open point remains.
 \begin{enumerate}
-    \item \textbf{TBD-01:} Does InterNex implement the escalation route and the knowledge administration completely in Part II or as a simplified version? The inception document calls both a concept (Section 1.4).
-    \item \textbf{TBD-02:} Do students log in with a university account or use FYNDR AI anonymously? (Sections 2.3 and 2.7)
-    \item \textbf{TBD-03:} Which languages are supported besides German and English? (\reqref{NFR-QA-002})
-    \item \textbf{TBD-04:} Where does FYNDR AI run (cloud or university hardware), which language model is used and who pays the running costs? (Sections 2.4, 2.5 and 2.7)
-    \item \textbf{TBD-05:} Which offices act as university staff and as knowledge administrators, e.g.\ the International Office? (Section 2.3)
-    \item \textbf{TBD-06:} Does FYNDR AI cover DHBW Ravensburg only or further DHBW locations? (Section 2.3)
-    \item \textbf{TBD-07:} Where is the chatbot embedded, on the university homepage, in Moodle or both? (Section 2.1)
-    \item \textbf{TBD-08:} How is the language choosen? Is it chosen automatically, via cookies, written text or a selection?
-    \item \textbf{TBD-09:} What feedback should the user provide. What information is included?
-  
+    \item \textbf{TBD-01 (closed):} Does InterNex implement the escalation route and the knowledge administration completely in Part II or as a simplified version? The inception document calls both a concept (Section 1.4).\\
+    \textit{Resolution:} All requirements stay. The High requirements form the minimal version (chat, answers from approved sources, languages). Login, history, escalation with consent, staff interface and knowledge administration have priority Medium (Section 1.4, \reqref{FR-KB-008}).
+    \item \textbf{TBD-02 (closed):} Do students log in with a university account or use FYNDR AI anonymously? (Sections 2.3 and 2.7)\\
+    \textit{Resolution:} Everybody uses the chatbot without a login. History and escalation need a login with a one-time e-mail PIN or, optionally, a Google account. Staff and knowledge administrators log in with the university identity provider (\reqref{FR-AUTH-001} to \reqref{FR-AUTH-003}, \reqref{FR-AUTH-008}, \reqref{FR-AUTH-009}, \reqref{EXT-SW-007}, A-07).
+    \item \textbf{TBD-03 (closed):} Which languages are supported besides German and English? (\reqref{NFR-QA-002})\\
+    \textit{Resolution:} The 20 most spoken languages of Table~\ref{tab:languages} (\reqref{NFR-QA-002}).
+    \item \textbf{TBD-04 (closed):} Where does FYNDR AI run (cloud or university hardware), which language model is used and who pays the running costs? (Sections 2.4, 2.5 and 2.7)\\
+    \textit{Resolution:} Cloud hosting by an external provider, costs covered by the DHBW subject to approval (\reqref{EXT-HW-002}, \reqref{CON-004}). Recommended model is a current Claude Haiku model, final choice during implementation (A-01).
+    \item \textbf{TBD-05 (closed):} Which offices act as university staff and as knowledge administrators, e.g.\ the International Office? (Section 2.3)\\
+    \textit{Resolution:} Only specific staff members chosen by the university get these roles through the university identity provider. The university decides which offices take part (Section 2.3, \reqref{FR-AUTH-004}, \reqref{NFR-SEC-002}).
+    \item \textbf{TBD-06 (closed):} Does FYNDR AI cover DHBW Ravensburg only or further DHBW locations? (Section 2.3)\\
+    \textit{Resolution:} DHBW Ravensburg only. Further locations would get their own instance later (Sections 1.4 and 2.3).
+    \item \textbf{TBD-07 (closed):} Where is the chatbot embedded, on the university homepage, in Moodle or both? (Section 2.1)\\
+    \textit{Resolution:} On the website of DHBW Ravensburg, not in Moodle (\reqref{FR-CHAT-001}, Section 2.4).
+    \item \textbf{TBD-08 (closed):} How is the language chosen? Is it chosen automatically, via cookies, written text or a selection?\\
+    \textit{Resolution:} A dialog asks for the language when the chatbot is opened for the first time, with the browser language preselected. The choice is saved in the browser or in the account and can be changed in the settings menu (\reqref{FR-LANG-001} to \reqref{FR-LANG-003}, \reqref{FR-LANG-007}, \reqref{FR-LANG-008}).
+    \item \textbf{TBD-09 (closed):} What feedback should the user provide. What information is included?\\
+    \textit{Resolution:} Users rate an answer as good or bad, nothing else (\reqref{FR-FB-001}, \reqref{EXT-UI-005}).
 \end{enumerate}
 
 
 \end{document}
-```
-### Fully AI-generated template using Gemini based on the provided document
-### How to get the most out of it in inscrive:
-2. **Manage & link requirements:** With the `\req{ID}{Title}{Priority}{Text}` command, each requirement is displayed in a uniform box and automatically registered as a jump target. Anywhere in the document, you can then simply write `\reqref{FR-01}` to create a clickable reference in the PDF.
-3. **Remove guidance text:** All italicized `<...>` notes from the original template are included via the `\guidance{...}` macro – simply replace them step by step with your own text.
