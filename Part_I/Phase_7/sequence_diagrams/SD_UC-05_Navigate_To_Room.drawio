@@ -1,1 +1,207 @@
-<mxfile host="drawio"><diagram name="UC-05 Navigate To Room" id="sd"><mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1200" pageHeight="1600" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="c45" value="&lt;b&gt;sd&lt;/b&gt; UC-05 Navigate To Room" style="shape=umlFrame;whiteSpace=wrap;html=1;width=260;height=26;align=left;spacingLeft=8;fontSize=12;fillColor=none;" vertex="1" parent="1"><mxGeometry x="0" y="10" width="940" height="1332" as="geometry"/></mxCell><mxCell id="c42" value="&lt;u&gt;:User&lt;/u&gt;" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=42;outlineConnect=0;size=40;fontSize=12;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="98.0" y="60" width="24" height="1148" as="geometry"/></mxCell><mxCell id="c43" value="&lt;u&gt;:DHBWay&lt;/u&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontSize=12;" vertex="1" parent="1"><mxGeometry x="405.0" y="60" width="130" height="1148" as="geometry"/></mxCell><mxCell id="c44" value="&lt;u&gt;:Device&lt;/u&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontSize=12;" vertex="1" parent="1"><mxGeometry x="765.0" y="60" width="130" height="1148" as="geometry"/></mxCell><mxCell id="c39" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=20;fontStyle=1;fontSize=11;fillColor=none;" vertex="1" parent="1"><mxGeometry x="30" y="662" width="880" height="526" as="geometry"/></mxCell><mxCell id="c35" value="loop" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=20;fontStyle=1;fontSize=11;fillColor=none;" vertex="1" parent="1"><mxGeometry x="42" y="732" width="856" height="338" as="geometry"/></mxCell><mxCell id="c34" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=20;fontStyle=1;fontSize=11;fillColor=none;" vertex="1" parent="1"><mxGeometry x="54" y="918" width="832" height="136" as="geometry"/></mxCell><mxCell id="c19" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=20;fontStyle=1;fontSize=11;fillColor=none;" vertex="1" parent="1"><mxGeometry x="30" y="528" width="880" height="68" as="geometry"/></mxCell><mxCell id="c14" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=20;fontStyle=1;fontSize=11;fillColor=none;" vertex="1" parent="1"><mxGeometry x="30" y="306" width="880" height="170" as="geometry"/></mxCell><mxCell id="c3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="60" y="142" width="460" height="44" as="geometry"/></mxCell><mxCell id="c4" value="ref" style="shape=umlFrame;whiteSpace=wrap;html=1;width=40;height=20;fontStyle=1;fontSize=11;fillColor=none;" vertex="1" parent="1"><mxGeometry x="60" y="142" width="460" height="44" as="geometry"/></mxCell><mxCell id="c5" value="View Campus Map (UC-02)" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1"><mxGeometry x="100" y="155" width="380" height="18" as="geometry"/></mxCell><mxCell id="c6" value="selectDestination(room)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="220" as="sourcePoint"/><mxPoint x="470" y="220" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c7" value="requestPosition()" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="470" y="254" as="sourcePoint"/><mxPoint x="830" y="254" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c8" value="position, accuracy" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="830" y="288" as="sourcePoint"/><mxPoint x="470" y="288" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c9" value="[position available and accuracy ≤ 20 m]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1"><mxGeometry x="124" y="308" width="778" height="18" as="geometry"/></mxCell><mxCell id="c10" value="showPosition(position, accuracy)" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="470" y="358" as="sourcePoint"/><mxPoint x="110" y="358" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c11" value="[no position or accuracy worse than 20 m]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1"><mxGeometry x="124" y="377" width="778" height="18" as="geometry"/></mxCell><mxCell id="c12" value="requestStartingPoint()" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="470" y="426" as="sourcePoint"/><mxPoint x="110" y="426" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c13" value="selectStartingPoint(location on 2D map)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="460" as="sourcePoint"/><mxPoint x="470" y="460" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c15" value="" style="endArrow=none;dashed=1;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="30" y="374" as="sourcePoint"/><mxPoint x="910" y="374" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c16" value="selectCurrentFloor(floor)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="510" as="sourcePoint"/><mxPoint x="470" y="510" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c17" value="[user wants a barrier-free route]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1"><mxGeometry x="124" y="530" width="778" height="18" as="geometry"/></mxCell><mxCell id="c18" value="requestBarrierFreeRoute()" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="580" as="sourcePoint"/><mxPoint x="470" y="580" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c20" value="" style="html=1;endArrow=block;endFill=1;rounded=0;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="470" y="626" as="sourcePoint"/><mxPoint x="470" y="644" as="targetPoint"/><Array as="points"><mxPoint x="506" y="626"/><mxPoint x="506" y="644"/></Array></mxGeometry></mxCell><mxCell id="c21" value="calculateShortestRoute(start, room)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1"><mxGeometry x="512" y="626" width="330" height="18" as="geometry"/></mxCell><mxCell id="c22" value="[route exists]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1"><mxGeometry x="124" y="664" width="778" height="18" as="geometry"/></mxCell><mxCell id="c23" value="showRoute(route, destinationFloor)" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="470" y="714" as="sourcePoint"/><mxPoint x="110" y="714" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c24" value="[destination not reached and navigation not ended]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1"><mxGeometry x="124" y="734" width="766" height="18" as="geometry"/></mxCell><mxCell id="c25" value="requestPosition()" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="470" y="784" as="sourcePoint"/><mxPoint x="830" y="784" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c26" value="position, accuracy" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="830" y="818" as="sourcePoint"/><mxPoint x="470" y="818" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c27" value="" style="html=1;endArrow=block;endFill=1;rounded=0;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="470" y="848" as="sourcePoint"/><mxPoint x="470" y="866" as="targetPoint"/><Array as="points"><mxPoint x="506" y="848"/><mxPoint x="506" y="866"/></Array></mxGeometry></mxCell><mxCell id="c28" value="updateRoute(position)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1"><mxGeometry x="512" y="848" width="330" height="18" as="geometry"/></mxCell><mxCell id="c29" value="showPositionAndRoute(position, route)" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="470" y="900" as="sourcePoint"/><mxPoint x="110" y="900" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c30" value="[next step of the route is a floor change]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1"><mxGeometry x="124" y="920" width="754" height="18" as="geometry"/></mxCell><mxCell id="c31" value="showFloorChangeInstruction(floor)" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="470" y="970" as="sourcePoint"/><mxPoint x="110" y="970" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c32" value="confirmFloorChange()" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="1004" as="sourcePoint"/><mxPoint x="470" y="1004" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c33" value="showRouteOnNewFloor(route)" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="470" y="1038" as="sourcePoint"/><mxPoint x="110" y="1038" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c36" value="endNavigation()" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="1104" as="sourcePoint"/><mxPoint x="470" y="1104" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c37" value="[else: barrier-free route requested, but none exists]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1"><mxGeometry x="124" y="1123" width="778" height="18" as="geometry"/></mxCell><mxCell id="c38" value="showNoBarrierFreeRoute()" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="470" y="1172" as="sourcePoint"/><mxPoint x="110" y="1172" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c40" value="" style="endArrow=none;dashed=1;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="30" y="1120" as="sourcePoint"/><mxPoint x="910" y="1120" as="targetPoint"/></mxGeometry></mxCell><mxCell id="c41" value="Position and route are updated at least every 5 s (SYS-PERF-003).&lt;br&gt;Route and starting point are shown on the 2D map only (SYS-MAP-015).&lt;br&gt;Requirements: SYS-NAV-001 to SYS-NAV-016, SYS-MAP-015, SYS-PERF-003, ASM-010" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=6;spacingRight=6;fontSize=10;fillColor=#FFF9DB;strokeColor=#B0A060;" vertex="1" parent="1"><mxGeometry x="40" y="1224" width="520" height="58" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="fsFiZllE5UQMwKSP4TXg">
+    <mxGraphModel dx="2055" dy="1362" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-1" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=260;height=26;align=left;spacingLeft=8;fontSize=12;fillColor=none;" value="&lt;b&gt;sd&lt;/b&gt; UC-05 Navigate To Room" vertex="1">
+          <mxGeometry height="1222.5" width="940" x="636.5" y="477.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-2" parent="1" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=42;outlineConnect=0;size=40;fontSize=12;labelBackgroundColor=#FFFFFF;" value="&lt;u&gt;:User&lt;/u&gt;" vertex="1">
+          <mxGeometry height="1148" width="24" x="734.5" y="527.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontSize=12;" value="&lt;u&gt;:DHBWay&lt;/u&gt;" vertex="1">
+          <mxGeometry height="1148" width="130" x="1041.5" y="527.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-4" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;fontSize=12;" value="&lt;u&gt;:Device&lt;/u&gt;" vertex="1">
+          <mxGeometry height="1148" width="130" x="1401.5" y="527.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-5" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=20;fontStyle=1;fontSize=11;fillColor=none;" value="alt" vertex="1">
+          <mxGeometry height="526" width="880" x="666.5" y="1129.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-6" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=20;fontStyle=1;fontSize=11;fillColor=none;" value="loop" vertex="1">
+          <mxGeometry height="338" width="856" x="678.5" y="1199.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-7" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=20;fontStyle=1;fontSize=11;fillColor=none;" value="opt" vertex="1">
+          <mxGeometry height="136" width="832" x="690.5" y="1385.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-8" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=20;fontStyle=1;fontSize=11;fillColor=none;" value="opt" vertex="1">
+          <mxGeometry height="68" width="880" x="666.5" y="995.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-9" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=20;fontStyle=1;fontSize=11;fillColor=none;" value="alt" vertex="1">
+          <mxGeometry height="170" width="880" x="666.5" y="773.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="44" width="460" x="696.5" y="609.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-11" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=40;height=20;fontStyle=1;fontSize=11;fillColor=none;" value="ref" vertex="1">
+          <mxGeometry height="44" width="460" x="696.5" y="609.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-12" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;" value="View Campus Map (UC-02)" vertex="1">
+          <mxGeometry height="18" width="380" x="736.5" y="622.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-13" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="selectDestination(room)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="746.5" y="687.5" as="sourcePoint" />
+            <mxPoint x="1106.5" y="687.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-14" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="requestPosition()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1106.5" y="721.5" as="sourcePoint" />
+            <mxPoint x="1466.5" y="721.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-15" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" value="position, accuracy">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1466.5" y="755.5" as="sourcePoint" />
+            <mxPoint x="1106.5" y="755.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-16" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" value="[position available and accuracy ≤ 20 m]" vertex="1">
+          <mxGeometry height="18" width="778" x="760.5" y="775.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-17" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" value="showPosition(position, accuracy)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1106.5" y="825.5" as="sourcePoint" />
+            <mxPoint x="746.5" y="825.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-18" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" value="[no position or accuracy worse than 20 m]" vertex="1">
+          <mxGeometry height="18" width="778" x="760.5" y="844.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-19" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" value="requestStartingPoint()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1106.5" y="893.5" as="sourcePoint" />
+            <mxPoint x="746.5" y="893.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-20" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="selectStartingPoint(location on 2D map)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="746.5" y="927.5" as="sourcePoint" />
+            <mxPoint x="1106.5" y="927.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-21" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="666.5" y="841.5" as="sourcePoint" />
+            <mxPoint x="1546.5" y="841.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-22" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="selectCurrentFloor(floor)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="746.5" y="977.5" as="sourcePoint" />
+            <mxPoint x="1106.5" y="977.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-23" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" value="[user wants a barrier-free route]" vertex="1">
+          <mxGeometry height="18" width="778" x="760.5" y="997.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-24" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="requestBarrierFreeRoute()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="746.5" y="1047.5" as="sourcePoint" />
+            <mxPoint x="1106.5" y="1047.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-25" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1142.5" y="1093.5" />
+              <mxPoint x="1142.5" y="1111.5" />
+            </Array>
+            <mxPoint x="1106.5" y="1093.5" as="sourcePoint" />
+            <mxPoint x="1106.5" y="1111.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-26" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" value="calculateShortestRoute(start, room)" vertex="1">
+          <mxGeometry height="18" width="330" x="1148.5" y="1093.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-27" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" value="[route exists]" vertex="1">
+          <mxGeometry height="18" width="778" x="760.5" y="1131.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-28" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" value="showRoute(route, destinationFloor)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1106.5" y="1181.5" as="sourcePoint" />
+            <mxPoint x="746.5" y="1181.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-29" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" value="[destination not reached and navigation not ended]" vertex="1">
+          <mxGeometry height="18" width="766" x="760.5" y="1201.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-30" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="requestPosition()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1106.5" y="1251.5" as="sourcePoint" />
+            <mxPoint x="1466.5" y="1251.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-31" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" value="position, accuracy">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1466.5" y="1285.5" as="sourcePoint" />
+            <mxPoint x="1106.5" y="1285.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-32" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1142.5" y="1315.5" />
+              <mxPoint x="1142.5" y="1333.5" />
+            </Array>
+            <mxPoint x="1106.5" y="1315.5" as="sourcePoint" />
+            <mxPoint x="1106.5" y="1333.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-33" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" value="updateRoute(position, room, barrier-free)" vertex="1">
+          <mxGeometry height="18" width="330" x="1148.5" y="1315.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-34" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;fontSize=11;" value="showPositionAndRoute(position, route)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1106.5" y="1367.5" as="sourcePoint" />
+            <mxPoint x="746.5" y="1367.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-35" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" value="[next step of the route is a floor change]" vertex="1">
+          <mxGeometry height="18" width="754" x="760.5" y="1387.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-36" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;fontSize=11;" value="showFloorChangeInstruction(floor)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1106.5" y="1437.5" as="sourcePoint" />
+            <mxPoint x="746.5" y="1437.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-37" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="confirmFloorChange()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="746.5" y="1471.5" as="sourcePoint" />
+            <mxPoint x="1106.5" y="1471.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-38" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" value="showRouteOnNewFloor(route)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1106.5" y="1505.5" as="sourcePoint" />
+            <mxPoint x="746.5" y="1505.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-39" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="endNavigation()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="746.5" y="1571.5" as="sourcePoint" />
+            <mxPoint x="1106.5" y="1571.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-40" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;" value="[else: barrier-free route requested, but none exists]" vertex="1">
+          <mxGeometry height="18" width="778" x="760.5" y="1590.5" as="geometry" />
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-41" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endSize=8;dashed=1;fontSize=11;" value="showNoBarrierFreeRoute()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1106.5" y="1639.5" as="sourcePoint" />
+            <mxPoint x="746.5" y="1639.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rYAPQ7krxgLfkFmMnEo2-42" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="666.5" y="1587.5" as="sourcePoint" />
+            <mxPoint x="1546.5" y="1587.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
