@@ -1,4 +1,4 @@
-# 3. Team meeting
+# 4. Team meeting
 03.12.2026
 
 ## Decisions for Phase 7:
@@ -21,3 +21,17 @@ We didn't notice these during the negotiation and review, as we focused on revie
 * UC-08 There were missing connections to use case US-9 and US-4
 * UC-12 The lecturer was able to browse the study groups, this is not allowed
 * UC-18 The update timetable was missing links to the use cases that actually needed the update (US-6, US-7)
+
+However, as we are required to strictly follow the SRS Document, we kept these "mistakes" in the refined use case diagramm.
+
+Ben created the drawio, however it was very difficult to structure it, so claude took over and restructured the use case diagramm, but didn't perform any changes to the data.
+
+
+## Sequence Diagrams
+To enable a better OOA, we decided to create two sequence diagrams, resembling the functionality of two use cases.
+
+Nikolai and Julien took this part.
+
+## OOA
+After the sequence and use case diagrams were finished, the team (except for Ben, as he became ill) started working on the OOA.
+The goal was to finish it before the meeting in two days.
