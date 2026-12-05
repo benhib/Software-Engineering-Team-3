@@ -1,0 +1,104 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- Encoding, Language, Style ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[scaled=0.92]{helvet}
+
+% --- Layout ---
+\usepackage[top=2.5cm, bottom=2.5cm, left=1cm, right=1cm]{geometry}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+
+
+% --- Metadata ---
+\newcommand{\projecttitle}{DHBWay}
+\newcommand{\docversion}{Final Version}
+\newcommand{\docauthor}{Nicken Labs \\ \vspace{0.5em} \\ Nikolai Schlosser, Julien Armbruster\\ Ben Hibinger, Niklas Reutter}
+\newcommand{\docorg}{DHBW Ravensburg -- Campus Friedrichshafen}
+\newcommand{\docdate}{\today}
+
+% --- Header and footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\textit{\textbf{Object-Oriented Analysis for \projecttitle}}}
+\fancyhead[R]{\textit{\textbf{Page \thepage}}}
+
+% --- Headline formatting ---
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection.}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection}{0.8em}{}
+
+\begin{document}
+
+% ==============================================================================
+% Title page
+% ==============================================================================
+\begin{titlepage}
+    \sffamily
+    \noindent\rule{\textwidth}{3pt}
+    \vspace{1.2cm}
+    
+    \begin{flushright}
+        {\fontsize{28}{34}\selectfont\bfseries Inception\par}
+        \vspace{1.2cm}
+        {\Large\bfseries for\par}
+        \vspace{1.2cm}
+        {\fontsize{24}{30}\selectfont\bfseries \projecttitle\par}
+        \vspace{1.8cm}
+        {\large\bfseries \docversion\par}
+        \vspace{1.2cm}
+        {\large\bfseries Prepared by \docauthor\par}
+        \vspace{1.2cm}
+        {\large\bfseries \docorg\par}
+        \vspace{1.2cm}
+        {\large\bfseries \docdate\par}
+    \end{flushright}
+\end{titlepage}
+
+
+\section{Use-Case Diagram}
+
+The refined use-case diagram includes errors. However this is refined strictly from the given SRS document.
+\begin{figure} [H]
+  \includegraphics[width=0.95\linewidth]{./use_case_diagram/Refined_Use_Case_Diagram.png}
+  \caption{Refined use-case diagram for DHBWay}
+\end{figure}
+
+\section{Sequence Diagrams}
+
+Before creating a class diagram, it is important, to get a better understanding of how the system should work.
+This is done by using sequence diagrams, to model the interactions between the user and the app.
+Because of the time crunch, these two sequence diagrams were the only ones made.
+
+\begin{figure} [H]
+  \includegraphics[width=0.95\linewidth]{./sequence_diagrams/SD_UC-05_Navigate_To_Room.png}
+  \caption{Sequence diagram for UC-05}
+\end{figure}
+
+\begin{figure} [H]
+  \includegraphics[width=0.95\linewidth]{./sequence_diagrams/SD_UC-11_Create_Study_Group.png}
+  \caption{Sequence diagram for UC-011}
+\end{figure}
+
+\section{Object-Oriented Analysis}
+This analysis is use-case driven. It should resembel an idea of the structure used to implement DHBWay.
+It is not a detailed implementation.
+
+\begin{figure} [H]
+  \includegraphics[width=0.95\linewidth]{./class_diagram/DHBWay_class_diagram.png}
+  \caption{Class diagram for DHBWay}
+\end{figure}
+
+
+
+\end{document}
